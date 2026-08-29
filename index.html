@@ -1,1005 +1,679 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AuraCV | Enterprise Career Engine</title>
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Outfit (UI) & Inter (ATS PDF) -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* =========================================
-           💎 ENTERPRISE SAAS DESIGN SYSTEM
-           ========================================= */
-        :root {
-            --bg-base: #09090b; /* Onyx Black */
-            --bg-surface: #18181b;
-            --bg-surface-hover: #27272a;
-            --text-main: #f8fafc;
-            --text-muted: #a1a1aa;
-            --accent: #ffffff;
-            --gold-solid: #d4af37;
-            --gold-glow: rgba(212, 175, 55, 0.15);
-            --danger: #ef4444;
-            --success: #10b981;
-            
-            --border-radius: 16px;
-            --btn-radius: 12px;
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            --border-subtle: 1px solid rgba(255, 255, 255, 0.08);
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuraCV — Free CV Studio</title>
+<style>
+:root{--paper:#f7f5f0;--surface:#fffefa;--ink:#242622;--muted:#6e7169;--faint:#979990;--line:#dcdcd3;--coral:#e45b4f;--coral-dark:#bc473d;--coral-soft:#f9e3de;--sage:#e4eee6;--shadow:0 18px 45px rgba(35,38,34,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:active{transform:scale(.98)}
+.app-header{height:72px;border-bottom:1px solid rgba(36,38,34,.1);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(255,254,250,.72);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:transparent;font-weight:800;letter-spacing:.12em;font-size:13px}
+.brand-mark{width:28px;height:28px;display:grid;place-items:center;font-size:21px;font-weight:900;color:var(--coral);border:2px solid var(--coral);transform:rotate(-8deg)}
+.brand span span{color:var(--coral)}
+.local-badge{font-size:9px;letter-spacing:.14em;font-weight:800;color:var(--faint);border:1px solid var(--line);padding:6px 10px;background:var(--surface)}
+.header-actions{display:flex;gap:8px;align-items:center}
+.button{border:1px solid var(--line);padding:11px 15px;background:var(--surface);color:var(--ink);font-weight:700;font-size:12px;transition:all .15s}
+.button:hover{border-color:var(--coral);color:var(--coral-dark)}
+.button.primary{background:var(--coral);border-color:var(--coral);color:white;box-shadow:0 10px 20px rgba(228,91,79,.18)}
+.button.primary:hover{background:var(--coral-dark);color:white}
+.button.big{padding:16px 28px;font-size:14px}
+.eyebrow{font-size:9px;letter-spacing:.16em;font-weight:800;color:var(--faint)}
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent; }
-        
-        body { 
-            background-color: var(--bg-base); color: var(--text-main); overflow-x: hidden; font-weight: 300;
-            overscroll-behavior-y: none;
-        }
+/* Landing */
+.landing{max-width:1100px;margin:auto;padding:60px 40px 80px}
+.landing-hero{text-align:center;margin-bottom:80px}
+.landing-hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,6vw,72px);line-height:.95;letter-spacing:-.06em;margin:16px 0 20px}
+.landing-hero h1 em{color:var(--coral);font-style:normal}
+.landing-hero p{max-width:520px;margin:0 auto 28px;color:var(--muted);font-size:14px;line-height:1.7}
+.landing-hero .sub{font-size:11px;color:var(--faint);margin-top:14px;letter-spacing:.06em}
+.landing-steps{border-top:1px solid var(--line);padding-top:50px}
+.landing-steps .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}
+.landing-steps h2{font-family:Georgia,serif;font-weight:400;font-size:32px;letter-spacing:-.04em;margin:0}
+.landing-steps .tag{color:var(--coral-dark);background:var(--coral-soft);padding:8px 12px;font-size:10px;font-weight:800}
+.step-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step-card{background:var(--surface);border:1px solid var(--line);padding:24px;position:relative}
+.step-card .num{font-family:Georgia,serif;font-size:32px;color:var(--coral);line-height:1}
+.step-card h3{font-size:14px;margin:12px 0 8px}
+.step-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.landing-footer{text-align:center;margin-top:50px;font-family:Georgia,serif;font-size:18px;color:var(--muted);font-style:italic}
 
-        /* Subtle SaaS Grid Background */
-        .ambient-grid {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: -1;
-            background-image: 
-                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(circle at 50% 0%, black, transparent 70%);
-            -webkit-mask-image: radial-gradient(circle at 50% 0%, black, transparent 70%);
-        }
+/* Wizard */
+.wizard{max-width:1480px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.72fr);gap:28px;padding:30px 48px 80px;min-height:calc(100vh - 72px)}
+.wizard-content{min-width:0}
+.progress-wrap{margin-bottom:28px}
+.progress-bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:12px}
+.progress-fill{height:100%;background:var(--coral);transition:width .4s ease;border-radius:2px}
+.progress-steps{display:flex;justify-content:space-between}
+.progress-step{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--faint);transition:color .3s}
+.progress-step.active{color:var(--coral)}
+.progress-step.done{color:var(--ink)}
 
-        .ambient-glow {
-            position: fixed; top: -20vh; left: 50%; transform: translateX(-50%); width: 80vw; height: 40vh;
-            background: radial-gradient(ellipse, var(--gold-glow), transparent 70%); z-index: -1; pointer-events: none;
-        }
+.step{display:none}
+.step.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.step-head{margin-bottom:24px}
+.step-head h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;margin:8px 0 8px}
+.step-head p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:480px}
 
-        .card { background: var(--bg-surface); border: var(--border-subtle); border-radius: var(--border-radius); padding: 24px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .hidden { display: none !important; }
+.panel{background:rgba(255,254,250,.72);border:1px solid var(--line);padding:22px;margin-bottom:14px}
+.panel-head{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:18px}
+.panel h3{font-size:16px;letter-spacing:-.02em;margin:0}
+.panel > p{color:var(--muted);font-size:11px;line-height:1.55;margin:6px 0 0}
+.status{color:var(--coral-dark);background:var(--coral-soft);padding:9px 11px;font-size:10px;font-weight:800;white-space:nowrap}
 
-        /* Smooth SaaS Animations */
-        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .slide-in-right { animation: slideInRight 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
-        .slide-in-left { animation: slideInLeft 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
-        
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
-        @keyframes slideInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;font-weight:800}
+.field input,.field textarea{width:100%;border:1px solid var(--line);background:#fffefa;padding:11px;color:var(--ink);outline:0;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(228,91,79,.1)}
+.field textarea{min-height:90px;resize:vertical}
+.field small{font-size:10px;color:var(--faint)}
 
-        h1, h2, h3 { font-weight: 500; color: var(--accent); letter-spacing: -0.5px; }
-        h1 { font-size: 2rem; margin-bottom: 8px; }
-        p { font-size: 1rem; color: var(--text-muted); line-height: 1.5; }
+.template-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:4px}
+.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.template-option{display:grid;grid-template-columns:36px 1fr;gap:9px;text-align:left;background:transparent;border:1px solid var(--line);padding:10px;color:var(--ink);transition:border-color .15s}
+.template-option:hover{border-color:var(--coral)}
+.template-option.selected{border:2px solid var(--coral);padding:9px;background:#fff}
+.template-option strong,.template-option small,.template-option em{display:block}
+.template-option strong{font-size:10px}
+.template-option small{font-size:9px;color:var(--muted);margin-top:3px;line-height:1.25}
+.template-option em{font-size:8px;color:var(--coral-dark);font-style:normal;font-weight:800;margin-top:4px}
+.mini{width:36px;height:48px;background:#fff;border:1px solid #cfcfc6;padding:5px;display:grid;align-content:start;gap:4px}
+.mini i{height:2px;background:#d0d1ca}
+.mini i:first-child{height:6px;width:65%;background:var(--coral)}
+.mini.sidebar{border-left:6px solid var(--coral)}
+.mini.executive{background:#292d28;border-color:#292d28}
+.mini.executive i{background:#c4c8bf}
+.mini.engineering{border-top:5px solid #3b6b79;background:#f1f6f4}
+.mini.engineering i:first-child{background:#3b6b79}
+.mini.marketing{border-top:5px solid var(--coral);background:#fff7ef}
+.mini.healthcare{border-left:6px solid #3c9189;background:#eef7f2}
+.mini.healthcare i:first-child{background:#3c9189}
+.mini.legal{border-top:5px double #4b5862;background:#f4f6f6}
+.mini.legal i:first-child{background:#4b5862}
+.mini.education{border-left:6px solid #82745f;background:#faf6ea}
+.mini.education i:first-child{background:#82745f}
+.mini.operations{border-top:5px solid #65785f;background:#f2f6ee}
+.mini.operations i:first-child{background:#65785f}
+.guidance{display:flex;gap:10px;margin-top:14px;padding:12px;background:#f0eee7;border-left:3px solid var(--coral);font-size:10px}
+.guidance b{display:block}
+.guidance p{margin:4px 0 0}
 
-        #app { max-width: 640px; margin: 0 auto; min-height: 100vh; position: relative; padding-bottom: 120px; }
-        .screen { padding: 24px; min-height: 100vh; }
+.add-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:5px}
+.item{border:1px solid var(--line);background:#fffefa;padding:14px;margin-top:10px;position:relative}
+.item .remove{position:absolute;right:8px;top:8px;border:0;background:transparent;color:var(--coral-dark);font-size:18px;width:24px;height:24px;display:grid;place-items:center;border-radius:4px}
+.item .remove:hover{background:var(--coral-soft)}
+.item .form-grid{padding-right:18px}
+.empty{padding:24px 0;color:#999c93;text-align:center;font-size:10px}
 
-        /* =========================================
-           🎛️ ENTERPRISE UI COMPONENTS
-           ========================================= */
-        .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; border: none; background: var(--bg-surface-hover); border-radius: var(--btn-radius); color: var(--text-main); font-size: 1.05rem; font-weight: 500; cursor: pointer; transition: var(--transition); border: var(--border-subtle); }
-        .btn:active { transform: scale(0.98); background: #3f3f46; }
-        .btn-primary { background: var(--text-main); color: var(--bg-base); font-weight: 600; border: none; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
-        .btn-primary:hover { background: #e2e8f0; box-shadow: 0 0 30px rgba(255,255,255,0.3); }
-        .btn-gold { background: linear-gradient(135deg, var(--gold-solid), #b8972f); color: #000; font-weight: 700; border: none; box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3); text-decoration: none;}
+/* Readiness */
+.readiness-list{display:grid;gap:10px;margin-top:14px}
+.readiness-item{display:flex;gap:12px;align-items:start;padding:12px;background:#fffefa;border:1px solid var(--line);font-size:11px}
+.readiness-icon{width:20px;height:20px;display:grid;place-items:center;font-size:12px;font-weight:900;flex-shrink:0;border-radius:50%}
+.readiness-item.pass .readiness-icon{background:var(--sage);color:#3d6b42}
+.readiness-item.fail .readiness-icon{background:var(--coral-soft);color:var(--coral-dark)}
+.readiness-item b{display:block;margin-bottom:3px}
+.readiness-item p{margin:0;color:var(--muted);font-size:10px;line-height:1.4}
 
-        .input-group { margin-bottom: 16px; }
-        .input-group label { display: block; margin-bottom: 8px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500;}
-        .input-field { width: 100%; padding: 16px; border: var(--border-subtle); background: #0f0f11; border-radius: var(--btn-radius); font-size: 1rem; color: var(--text-main); outline: none; transition: var(--transition); }
-        .input-field:focus { border-color: var(--gold-solid); box-shadow: 0 0 0 1px var(--gold-solid); }
-        textarea.input-field { resize: vertical; min-height: 100px; line-height: 1.5; }
+/* Cover letter */
+.cl-field{margin-bottom:12px}
+.cl-field label{font-size:10px;font-weight:800;display:block;margin-bottom:6px}
+.cl-field input,.cl-field textarea{width:100%;border:1px solid var(--line);background:#fffefa;padding:11px;outline:0}
+.cl-field input:focus,.cl-field textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(228,91,79,.1)}
+.cl-field textarea{min-height:200px;line-height:1.7;font-size:12px}
+.cl-actions{display:flex;gap:8px;margin-top:10px}
+.cl-note{margin-top:14px;padding:12px;background:#292d28;color:#d0d4ca;font-size:10px;line-height:1.6}
+.cl-note b{color:#fff;display:block;margin-bottom:4px}
 
-        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
-        .stat-card { background: var(--bg-surface); border: var(--border-subtle); border-radius: var(--border-radius); padding: 20px; display: flex; flex-direction: column; justify-content: center; transition: var(--transition); }
-        
-        .preset-card { position: relative; padding: 24px 15px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: var(--transition); background: var(--bg-surface); border: var(--border-subtle); border-radius: var(--border-radius); }
-        .preset-card:hover { border-color: var(--text-muted); background: var(--bg-surface-hover); }
-        .preset-card i.main-icon { font-size: 2rem; margin-bottom: 12px; color: var(--text-main); }
-        
-        /* Premium Elements */
-        .pro-badge { position: absolute; top: -10px; right: -10px; background: var(--gold-solid); color: #000; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5); z-index: 10; border: 2px solid var(--bg-surface); }
-        .pro-text-badge { background: rgba(212, 175, 55, 0.1); color: var(--gold-solid); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; border: 1px solid var(--gold-solid); letter-spacing: 1px; }
+/* Step nav */
+.step-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.step-indicator{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--faint)}
 
-        /* Notifications */
-        #toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 10000; display: flex; flex-direction: column; gap: 10px; width: 90%; max-width: 400px;}
-        .toast { background: #18181b; border: 1px solid #27272a; color: white; padding: 16px 20px; border-radius: 12px; font-size: 0.95rem; box-shadow: 0 20px 40px rgba(0,0,0,0.8); display: flex; align-items: center; gap: 12px; animation: toastEnter 0.4s cubic-bezier(0.2, 1, 0.3, 1) forwards, toastExit 0.4s ease 3.5s forwards; font-weight: 500;}
-        @keyframes toastEnter { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes toastExit { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-20px); } }
+/* Preview */
+.preview-wrap{position:sticky;top:95px}
+.preview-label{display:flex;justify-content:space-between;align-items:end;margin-bottom:10px}
+.preview-label h2{font-family:Georgia,serif;font-weight:400;font-size:24px;letter-spacing:-.05em;margin:6px 0 0}
+.cv-paper{min-height:900px;background:#fffefa;box-shadow:var(--shadow);padding:40px 38px 34px;color:#272925}
+.cv-paper .cv-top{display:flex;justify-content:space-between;color:var(--coral);font-size:8px;font-weight:800;letter-spacing:.15em}
+.cv-paper header{display:flex;justify-content:space-between;gap:20px;padding:32px 0 22px;border-bottom:1px solid #d7d8d0}
+.cv-paper h1{font-family:Georgia,serif;font-weight:400;font-size:36px;line-height:1;margin:10px 0 8px;letter-spacing:-.06em}
+.cv-paper .role{font-size:11px;font-weight:800;color:var(--coral-dark)}
+.cv-paper .contact{font-size:8px;color:#71746c;text-align:right;max-width:170px;line-height:1.45}
+.cv-section{padding-top:18px}
+.cv-section h3{color:var(--coral);font-size:8px;letter-spacing:.16em;margin:0 0 9px}
+.cv-section p{font-size:9px;line-height:1.6;color:#666960;margin:0}
+.cv-entry{display:grid;grid-template-columns:66px 1fr;gap:13px;margin-top:13px}
+.cv-entry time{font-size:8px;color:#92958c;line-height:1.4}
+.cv-entry h4{font-size:10px;margin:0 0 3px}
+.cv-entry .sub{font-size:8px;color:#777970}
+.cv-entry ul{margin:7px 0 0;padding-left:14px;color:#666960;font-size:8px;line-height:1.55}
+.skills{display:flex;flex-wrap:wrap;gap:5px}
+.skills span{font-size:8px;padding:5px 7px;background:#eff0ea}
+.cv-paper.sidebar{border-left:11px solid var(--coral)}
+.cv-paper.executive{background:#292d28;color:#f8f6f1}
+.cv-paper.executive header{border-color:rgba(255,255,255,.2)}
+.cv-paper.executive .contact,.cv-paper.executive .cv-section p,.cv-paper.executive .sub,.cv-paper.executive .cv-entry ul{color:#d0d4ca}
+.cv-paper.executive .role{color:#f6a198}
+.cv-paper.engineering{border-top:10px solid #3b6b79;background:#f7faf9}
+.cv-paper.engineering .cv-section h3,.cv-paper.engineering .role{color:#3b6b79}
+.cv-paper.marketing{background:#fffaf4}
+.cv-paper.marketing header{border-bottom:4px solid var(--coral)}
+.cv-paper.healthcare{border-top:12px solid #3c9189;background:#fbfdfb}
+.cv-paper.healthcare .cv-section h3{color:#3c9189}
+.cv-paper.legal{border-top:8px double #4b5862}
+.cv-paper.legal .cv-section h3{color:#4b5862}
+.cv-paper.legal h1,.cv-paper.legal h4{font-family:Georgia,serif}
+.cv-paper.education{border-left:12px solid #82745f;background:#fffdf7}
+.cv-paper.education .cv-section h3{color:#82745f}
+.cv-paper.operations{border-top:10px solid #65785f;background:#fbfcf7}
+.cv-paper.operations .cv-section h3{color:#65785f}
+.preview-note{display:flex;justify-content:space-between;color:var(--faint);font-size:9px;padding-top:10px}
 
-        /* Floating Nav (SaaS Dock) */
-        .bottom-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 400px; height: 65px; background: rgba(24, 24, 27, 0.85); backdrop-filter: blur(20px); display: flex; justify-content: space-around; align-items: center; border-radius: 100px; z-index: 1000; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-        .nav-item { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; color: var(--text-muted); font-size: 1.2rem; transition: var(--transition); cursor: pointer; border-radius: 50%; }
-        .nav-item.active { color: var(--bg-base); background: var(--text-main); }
-        .nav-item.active i { transform: scale(1.1); }
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(36,38,34,.5);z-index:30;display:none;overflow:auto;padding:30px 20px}
+.modal.show{display:grid;place-items:start center}
+.modal-content{background:var(--paper);max-width:780px;width:100%;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.modal-content h2{font-family:Georgia,serif;font-weight:400;font-size:28px;letter-spacing:-.04em;margin:0 0 8px}
+.modal-content > p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 20px}
+.modal-preview{background:#fffefa;box-shadow:var(--shadow);padding:36px 32px;min-height:400px;color:#272925}
+.modal-actions{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+#printCv{box-shadow:none;padding:0;min-height:0}
 
-        .fab { position: fixed; bottom: 105px; right: 5vw; width: 55px; height: 55px; background: var(--text-main); color: var(--bg-base); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; box-shadow: 0 10px 25px rgba(255,255,255,0.2); cursor: pointer; z-index: 999; transition: var(--transition); }
-        @media (min-width: 640px) { .fab { right: calc(50vw - 300px + 20px); } }
+/* Toast */
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 18px;font-size:11px;display:none;z-index:50;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 
-        /* =========================================
-           🌍 SAAS LANDING PAGE STYLES
-           ========================================= */
-        #screen-login { padding: 0; overflow-y: auto; height: 100vh; }
-        .hero-section { text-align: center; padding: 8vh 20px 60px 20px; position: relative; }
-        .hero-badge { display: inline-block; padding: 6px 14px; background: rgba(255,255,255,0.05); border: var(--border-subtle); border-radius: 100px; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 25px; backdrop-filter: blur(10px);}
-        .hero-title { font-size: 3.5rem; font-weight: 700; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
-        .hero-subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; max-width: 450px; margin-inline: auto; line-height: 1.6; }
-        
-        .feature-grid { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 0 20px; max-width: 600px; margin: 0 auto 60px auto; }
-        .feature-item { background: rgba(24, 24, 27, 0.4); border: var(--border-subtle); padding: 25px; border-radius: var(--border-radius); text-align: left; display: flex; flex-direction: column; gap: 10px;}
-        .feature-item i { font-size: 1.8rem; color: var(--gold-solid); }
-        .feature-item h3 { font-size: 1.1rem; margin: 0; }
-        .feature-item p { font-size: 0.9rem; margin: 0; }
-
-        .auth-container { padding: 0 20px 80px 20px; max-width: 500px; margin: 0 auto; }
-
-        /* =========================================
-           🚀 ATS ENGINE (BUILDER)
-           ========================================= */
-        .ats-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: var(--bg-surface); border-radius: var(--border-radius); margin-bottom: 20px; border: var(--border-subtle); }
-        .ats-score-container { position: relative; width: 60px; height: 60px; }
-        .ats-svg { transform: rotate(-90deg); width: 60px; height: 60px; }
-        .ats-circle-bg { fill: none; stroke: #27272a; stroke-width: 5; }
-        .ats-circle { fill: none; stroke: var(--gold-solid); stroke-width: 5; stroke-dasharray: 175; stroke-dashoffset: 175; transition: stroke-dashoffset 1s ease-out; stroke-linecap: round; }
-        .ats-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: 700; font-size: 1rem; color: var(--text-main); }
-
-        .builder-section { border-left: 2px solid transparent; transition: var(--transition); position: relative; overflow: hidden; }
-        .builder-section:focus-within { border-left-color: var(--text-main); }
-        .builder-section h3 { display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; margin-bottom: 20px; color: var(--text-main); }
-        
-        .array-item { position: relative; padding: 20px; margin-bottom: 15px; animation: slideUp 0.3s ease; background: #0f0f11; border-radius: var(--btn-radius); border: var(--border-subtle); }
-        .remove-btn { position: absolute; top: 15px; right: 15px; color: var(--danger); background: rgba(239, 68, 68, 0.1); width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition);}
-        
-        .template-selector { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 10px; scrollbar-width: none; }
-        .template-selector::-webkit-scrollbar { display: none; }
-        .template-option { flex: 0 0 auto; padding: 12px 24px; border-radius: 100px; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: var(--transition); border: var(--border-subtle); background: var(--bg-surface); }
-        .template-option.active { background: var(--text-main); color: var(--bg-base); border-color: var(--text-main); }
-
-        /* Loader */
-        #screen-loading { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-base); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-        .loader-ring { width: 50px; height: 50px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--text-main); border-radius: 50%; animation: spin 1s linear infinite; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-
-        /* =========================================
-           💎 PRO CHECKOUT (STRIPE STYLE)
-           ========================================= */
-        #screen-premium { background: var(--bg-base); min-height: 100vh; padding-bottom: 120px; }
-        .pricing-header { text-align: center; padding: 40px 0 20px 0; }
-        .pricing-card { background: var(--bg-surface); border: 1px solid var(--gold-solid); border-radius: 24px; padding: 30px; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(212, 175, 55, 0.1); }
-        .pricing-card::before { content: 'MOST POPULAR'; position: absolute; top: 15px; right: -30px; background: var(--gold-solid); color: #000; font-size: 0.7rem; font-weight: 700; padding: 5px 30px; transform: rotate(45deg); letter-spacing: 1px;}
-        .feature-list { list-style: none; margin: 25px 0; }
-        .feature-list li { margin-bottom: 15px; font-size: 0.95rem; display: flex; align-items: flex-start; gap: 12px; color: #d4d4d8; }
-        .feature-list i { color: var(--success); margin-top: 3px; }
-        
-        .qr-container { background: white; padding: 15px; border-radius: 16px; margin: 20px auto; width: 200px; height: 200px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .qr-container img { width: 100%; height: 100%; border-radius: 8px; }
-        
-        .secure-badge { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.75rem; color: var(--text-muted); margin-top: 15px; }
-
-        /* =========================================
-           🖨️ PDF EXPORT ENGINE
-           ========================================= */
-        #print-container { display: none; }
-        .live-preview-box { width: 100%; height: 500px; border-radius: var(--border-radius); overflow: auto; background: white; padding: 10px; scrollbar-width: thin; }
-        
-        @media print {
-            body { background: white; margin: 0; padding: 0; }
-            #app, .ambient-grid, .ambient-glow, #toast-container { display: none !important; }
-            #print-container { display: block !important; width: 100%; background: white; color: black; }
-        }
-
-        .resume-wrapper { padding: 40px; background: white; color: #111; font-family: 'Inter', sans-serif; line-height: 1.4; font-size: 9.5pt; max-width: 800px; margin: 0 auto; }
-        .res-header { margin-bottom: 20px; }
-        .res-name { color: #000; font-size: 26pt; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.5px; text-transform: uppercase;}
-        .res-role { color: #333; font-size: 13pt; font-weight: 500; margin-bottom: 15px; }
-        .res-contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 9pt; color: #444; margin-bottom: 20px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 10px 0;}
-        .res-contact-grid b { color: #111; font-weight: 600; display: inline-block; width: 65px; }
-        .res-summary { margin-bottom: 25px; font-size: 9.5pt; text-align: justify; line-height: 1.6; color: #222; }
-        .res-section { margin-bottom: 20px; }
-        .res-section-title { font-size: 13pt; font-weight: 700; color: #000; border-bottom: 2px solid #111; margin-bottom: 15px; padding-bottom: 4px; text-transform: uppercase; letter-spacing: 1px;}
-        .res-item { display: grid; grid-template-columns: 140px 1fr; gap: 15px; margin-bottom: 15px; align-items: start; }
-        .res-date { font-size: 9pt; color: #555; font-weight: 600; }
-        .res-item-title { font-weight: 700; font-size: 10.5pt; color: #000; margin-bottom: 2px; }
-        .res-item-sub { font-style: italic; color: #444; font-size: 9.5pt; margin-bottom: 8px; }
-        .res-item-desc { font-size: 9.5pt; color: #222; }
-        .res-item-desc ul { margin-top: 0; padding-left: 18px; }
-        .res-item-desc li { margin-bottom: 4px; }
-        .res-skills-list { font-size: 9.5pt; color: #222; column-count: 2; column-gap: 20px; line-height: 1.8;}
-        
-        .tpl-sidebar { display: grid; grid-template-columns: 1fr 2.5fr; gap: 30px; }
-        .tpl-sidebar .res-header, .tpl-sidebar .res-contact-grid, .tpl-sidebar .res-item { display: block; }
-        .tpl-sidebar .res-contact-grid { border: none; padding: 0; margin-bottom: 10px;}
-        .tpl-sidebar .res-sidebar { background: #f8f9fa; padding: 20px; border-right: 1px solid #ddd; }
-        .tpl-sidebar .res-date { margin-bottom: 5px; font-size: 8.5pt;}
-    </style>
+/* Responsive */
+@media(max-width:1050px){.wizard{grid-template-columns:1fr;padding:20px 25px}.preview-wrap{position:relative;top:0}.cv-paper{min-height:0}.template-grid{grid-template-columns:repeat(2,1fr)}.step-cards{grid-template-columns:1fr}}
+@media(max-width:680px){.app-header{padding:0 14px;height:62px}.local-badge,.header-actions .button:not(.primary){display:none}.landing{padding:40px 20px}.wizard{padding:16px 13px 60px}.form-grid{grid-template-columns:1fr}.template-grid{grid-template-columns:1fr}.step-cards{grid-template-columns:1fr}.cv-paper{padding:27px 22px}.cv-paper h1{font-size:28px}.cv-paper header{display:block}.cv-paper .contact{text-align:left;margin-top:12px}.cv-entry{grid-template-columns:1fr;gap:3px}.modal-content{padding:16px}}
+@media print{body{background:white}body *{visibility:hidden}#printCv,#printCv *{visibility:visible}#printCv{position:fixed;left:0;top:0;width:100%;box-shadow:none;margin:0;min-height:0;padding:18mm 17mm}#printCv .cv-section h3,#printCv .role,#printCv .cv-top{color:#c84f45!important}#printCv.executive .contact,#printCv.executive .cv-section p,#printCv.executive .sub,#printCv.executive .cv-entry ul{color:#555!important}}
+</style>
 </head>
 <body>
 
-<div class="ambient-grid"></div>
-<div class="ambient-glow"></div>
-<div id="particles"></div>
-<div id="toast-container"></div>
+<header class="app-header">
+  <button class="brand" id="brand"><span class="brand-mark">A</span><span>AURA<span>CV</span></span></button>
+  <div class="header-actions">
+    <span class="local-badge">LOCAL WORKSPACE</span>
+    <button class="button" id="newBtn">New CV</button>
+    <button class="button" id="saveBtn">Save locally</button>
+    <button class="button primary" id="printBtn">Download PDF</button>
+  </div>
+</header>
 
-<!-- ⏳ LOADING SCREEN -->
-<div id="screen-loading">
-    <div class="loader-ring"></div>
-    <h2 style="margin-top: 25px; font-weight: 600; font-size: 1.2rem; letter-spacing: 2px;">AURA<span style="color:var(--text-muted)">CV</span></h2>
+<!-- Landing -->
+<section class="landing" id="landingView">
+  <div class="landing-hero">
+    <div class="eyebrow">A FREE, LOCAL CV STUDIO</div>
+    <h1>Make the next version of your career <em>visible.</em></h1>
+    <p>Turn your experience into a clean, ATS-friendly document. Edit, save, and export a PDF with no AuraCV watermark or subscription — everything runs in your browser.</p>
+    <button class="button primary big" id="startBtn">Build my free CV</button>
+    <p class="sub">EVERYTHING INCLUDED, FROM THE FIRST LINE TO PDF</p>
+  </div>
+  <div class="landing-steps">
+    <div class="head">
+      <div>
+        <div class="eyebrow">THE AURACV METHOD</div>
+        <h2>From blank page to ready-to-send.</h2>
+      </div>
+      <span class="tag">ALWAYS FREE</span>
+    </div>
+    <div class="step-cards">
+      <div class="step-card"><span class="num">01</span><h3>Set the signal</h3><p>Start with your name, role, and a summary that has personality. Choose a frame built for the work you want next.</p></div>
+      <div class="step-card"><span class="num">02</span><h3>Show the proof</h3><p>Turn duties into tight, outcome-led bullet points with numbers. Add education and the projects that back your claims.</p></div>
+      <div class="step-card"><span class="num">03</span><h3>Export with confidence</h3><p>Run a readiness check, sharpen the language, draft a cover letter, and print a clean PDF with no watermark.</p></div>
+    </div>
+    <p class="landing-footer">Good structure makes good work easier to see.</p>
+  </div>
+</section>
+
+<!-- Wizard -->
+<section class="wizard" id="wizardView" style="display:none">
+  <div class="wizard-content">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:25%"></div></div>
+      <div class="progress-steps">
+        <span class="progress-step active" data-step="1">01 · SIGNAL</span>
+        <span class="progress-step" data-step="2">02 · PROOF</span>
+        <span class="progress-step" data-step="3">03 · DETAILS</span>
+        <span class="progress-step" data-step="4">04 · EXPORT</span>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step active" id="step1">
+      <div class="step-head">
+        <div class="eyebrow">STEP 1 OF 4 · THE SIGNAL</div>
+        <h2>Start with the essentials</h2>
+        <p>Clear, human, and easy to scan. Choose a frame built for the work you want next.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Personal details</h3><p>Clear, human, and easy to scan.</p></div></div>
+        <div class="form-grid">
+          <div class="field"><label>Full name</label><input id="name" placeholder="e.g. Maya Chen"></div>
+          <div class="field"><label>Professional headline</label><input id="role" placeholder="e.g. Product designer"></div>
+          <div class="field"><label>Email</label><input id="email" placeholder="you@example.com"></div>
+          <div class="field"><label>Phone</label><input id="phone" placeholder="+1 555 000 0000"></div>
+          <div class="field"><label>Location</label><input id="location" placeholder="City, country"></div>
+          <div class="field"><label>LinkedIn or portfolio</label><input id="linkedin" placeholder="linkedin.com/in/you"></div>
+          <div class="field full"><label>Professional summary</label><textarea id="summary" placeholder="In 2–3 lines, describe your craft, the problems you solve, and the kind of impact you create."></textarea><small>Aim for 80–180 characters. Specific beats impressive.</small></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><div class="eyebrow">CHOOSE YOUR FRAME</div><h3>Built for the work you want next.</h3><p>Every frame is free. The guidance changes with the field.</p></div><span class="status">9 FREE FRAMES</span></div>
+        <div class="template-grid" id="templates"></div>
+        <div class="guidance" id="guidance"></div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" id="step2">
+      <div class="step-head">
+        <div class="eyebrow">STEP 2 OF 4 · THE WORKBENCH</div>
+        <h2>Shape your story.</h2>
+        <p>Make experience do the talking. Lead with the work, then add the evidence.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Experience</h3><p>One bullet per line. Lead with outcomes, not duties.</p></div><button class="button" id="addExperience">+ Add role</button></div>
+        <div id="experience"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Education</h3><p>The foundations. Add degrees, courses, or certifications.</p></div><button class="button" id="addEducation">+ Add education</button></div>
+        <div id="education"></div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step" id="step3">
+      <div class="step-head">
+        <div class="eyebrow">STEP 3 OF 4 · PROOF POINTS</div>
+        <h2>Shape your story.</h2>
+        <p>Skills are the keywords. Projects are the receipts. Certifications are the credentials.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Skills</h3><p>Five to eight skills that match the role you want.</p></div></div>
+        <div class="field full"><label>Skills, separated by commas</label><input id="skills" placeholder="Research, Figma, Systems thinking, SQL, Facilitation"><small>List 5–8 skills. These become searchable keywords for ATS.</small></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Selected projects</h3><p>Show the proof behind your work.</p></div><button class="button" id="addProject">+ Add project</button></div>
+        <div id="projects"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Certifications</h3><p>Credentials, licenses, or training.</p></div><button class="button" id="addCert">+ Add certification</button></div>
+        <div id="certifications"></div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step" id="step4">
+      <div class="step-head">
+        <div class="eyebrow">STEP 4 OF 4 · POLISH & EXPORT</div>
+        <h2>Shape your story.</h2>
+        <p>Sharpen the language, check readiness, draft a cover letter, and export a clean PDF.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Sharpen the language</h3><p>Quick fixes for your professional summary.</p></div></div>
+        <div class="field full"><label>Current summary</label><textarea id="summaryEnhance" placeholder="Your summary will appear here."></textarea><small>Replaces weak phrases with stronger verbs, trims filler, and adds punctuation.</small></div>
+        <button class="button primary" id="enhanceBtn">Enhance copy</button>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Readiness Check</h3><p>A quick scan before you export.</p></div></div>
+        <div class="readiness-list" id="readinessCheck"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><div class="eyebrow">COVER LETTER</div><h3>Take the same signal one step further</h3><p>Generated from your CV data. Edit freely.</p></div></div>
+        <div class="form-grid">
+          <div class="field"><label>Company</label><input id="clCompany" placeholder="Target company"></div>
+          <div class="field"><label>Hiring manager</label><input id="clManager" placeholder="Name or 'Hiring Manager'"></div>
+        </div>
+        <div class="field full"><label>Cover letter draft</label><textarea id="coverLetter" placeholder="Click 'Generate draft' to create a starting point."></textarea></div>
+        <div class="cl-actions">
+          <button class="button" id="generateClBtn">Generate draft</button>
+          <button class="button" id="copyDraft">Copy draft</button>
+        </div>
+        <div class="cl-note"><b>Export your CV as PDF</b>When you're ready, click "Save CV" below. Your browser's print dialog will open — choose "Save as PDF" to download a clean, watermark-free document. Creator credit stays in the app.</div>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <button class="button" id="backBtn">Back</button>
+      <span class="step-indicator" id="stepIndicator">Step 1 of 4</span>
+      <button class="button primary" id="continueBtn">Continue</button>
+    </div>
+  </div>
+
+  <aside class="preview-wrap">
+    <div class="preview-label"><div><div class="eyebrow">LIVE PAPER</div><h2>Every edit, in place.</h2></div><span class="eyebrow">CLEAN EXPORT</span></div>
+    <div id="cv" class="cv-paper minimal"></div>
+    <div class="preview-note"><span>Updates as you type</span><span>Creator credit excluded from export</span></div>
+  </aside>
+</section>
+
+<!-- Print preview modal -->
+<div class="modal" id="printModal">
+  <div class="modal-content">
+    <div class="eyebrow">PRINT PREVIEW</div>
+    <h2>Print preview</h2>
+    <p>Preview your clean CV before downloading. The AuraCV creator credit stays in the app and is never included in the exported document.</p>
+    <div id="printCv" class="cv-paper minimal"></div>
+    <div class="modal-actions">
+      <button class="button" id="keepEditing">Keep editing</button>
+      <button class="button primary" id="downloadPdf">Download clean PDF</button>
+    </div>
+  </div>
 </div>
 
-<div id="app" class="hidden">
-    
-    <!-- 1. SAAS AUTHENTICATION / LANDING PAGE -->
-    <div id="screen-login" class="screen">
-        <div class="hero-section">
-            <div class="hero-badge"><i class="fas fa-bolt" style="color: var(--gold-solid);"></i> Aura Engine v2.0 Live</div>
-            <h1 class="hero-title">Forge a Resume That <span style="color: var(--gold-solid);">Demands</span> Attention.</h1>
-            <p class="hero-subtitle">The zero-tracking, AI-powered platform to build ATS-optimized resumes and cover letters in minutes.</p>
-            <button class="btn btn-primary" style="max-width: 250px; margin: 0 auto;" onclick="app.scrollToAuth()">
-                Initialize Workspace <i class="fas fa-arrow-right"></i>
-            </button>
-        </div>
+<div id="printArea" style="display:none"><div id="printCvHidden" class="cv-paper"></div></div>
 
-        <div class="feature-grid">
-            <div class="feature-item">
-                <i class="fas fa-user-secret"></i>
-                <h3>Zero-Tracking Privacy</h3>
-                <p>100% on-device local storage. No cloud uploads, no data mining. Your career history belongs to you.</p>
-            </div>
-            <div class="feature-item">
-                <i class="fas fa-robot"></i>
-                <h3>AI Syntax Enhancer</h3>
-                <p>Instantly upgrade weak bullet points into powerful, action-driven statements with our proprietary local dictionary.</p>
-            </div>
-            <div class="feature-item">
-                <i class="fas fa-file-contract"></i>
-                <h3>ATS Blueprint</h3>
-                <p>Designed exactly how recruiter bots want them. Pass the automated filters and get your resume in front of humans.</p>
-            </div>
-        </div>
-
-        <div class="auth-container" id="auth-section">
-            <div class="card">
-                <h3 style="margin-bottom: 20px; font-size: 1.2rem; text-align: center;">Secure Registration</h3>
-                <div class="input-group">
-                    <label>Full Legal Name</label>
-                    <input type="text" id="login-name" class="input-field" placeholder="John Doe">
-                </div>
-                <div class="input-group">
-                    <label>Email Address</label>
-                    <input type="email" id="login-email" class="input-field" placeholder="john@example.com">
-                </div>
-                <button class="btn btn-primary" style="margin-top: 10px;" onclick="app.login()">Access Dashboard</button>
-                <p style="text-align: center; font-size: 0.75rem; margin-top: 15px;"><i class="fas fa-lock" style="color: var(--success);"></i> End-to-end encrypted locally.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- 2. DASHBOARD -->
-    <div id="screen-home" class="screen hidden">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px;">
-            <div>
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 4px;" id="date-display">Today</p>
-                <h1 id="welcome-msg" style="font-size: 1.8rem; margin:0;">Overview</h1>
-            </div>
-            <div id="home-pro-badge" class="pro-text-badge hidden" style="font-size: 0.8rem; padding: 6px 12px;"><i class="fas fa-crown"></i> PRO ACTIVE</div>
-        </div>
-
-        <!-- Upgrade Nudge (Hidden if Pro) -->
-        <div id="home-upsell" class="card" style="background: linear-gradient(145deg, #18181b, #09090b); border-color: var(--gold-solid);">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div>
-                    <h3 style="color:var(--gold-solid); font-size:1.1rem; margin-bottom:4px;">Aura Premium</h3>
-                    <p style="font-size:0.8rem; margin:0;">Cover Letters & AI Enhancer.</p>
-                </div>
-                <button class="btn btn-gold" style="width:auto; padding:8px 16px; margin:0; font-size:0.85rem;" onclick="app.navigate('premium')">Upgrade</button>
-            </div>
-        </div>
-
-        <!-- EMPTY STATE (Shows only if 0 resumes) -->
-        <div id="home-empty-state" class="card hidden" style="text-align: center; padding: 40px 20px;">
-            <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
-                <i class="fas fa-rocket" style="font-size: 2rem; color: var(--gold-solid);"></i>
-            </div>
-            <h3 style="margin-bottom: 10px;">Welcome to your Workspace</h3>
-            <p style="margin-bottom: 25px; max-width: 300px; margin-inline: auto;">You are minutes away from a top-tier ATS document. Let's engineer your identity.</p>
-            <button class="btn btn-primary" onclick="app.navigate('library')">Browse Templates</button>
-            <button class="btn" style="margin-bottom:0;" onclick="app.navigate('builder'); app.createNewDraft();">Start Blank Document</button>
-        </div>
-
-        <!-- ACTIVE STATE (Shows if > 0 resumes) -->
-        <div id="home-active-state" class="hidden">
-            <div class="dashboard-grid">
-                <div class="stat-card">
-                    <p style="font-size: 0.8rem; margin-bottom: 5px;">Total Documents</p>
-                    <h2 id="stat-total" style="font-size: 2rem;">0</h2>
-                </div>
-                <div class="stat-card" onclick="app.navigate('history')" style="cursor: pointer;">
-                    <p style="font-size: 0.8rem; margin-bottom: 5px;">Last Edited</p>
-                    <h2 id="stat-last" style="font-size: 1rem; margin-top: 5px; font-weight: 400;">Never</h2>
-                </div>
-                <button class="btn btn-primary" style="grid-column: span 2;" onclick="app.navigate('builder'); app.createNewDraft();">
-                    <i class="fas fa-plus"></i> Create New Resume
-                </button>
-                <button class="btn" style="grid-column: span 2;" onclick="app.openCoverLetterBuilder()">
-                    <i class="fas fa-envelope-open-text"></i> Generate Cover Letter <span class="pro-text-badge lock-icon" style="margin-left:auto;"><i class="fas fa-lock"></i> PRO</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 3. TEMPLATE LIBRARY -->
-    <div id="screen-library" class="screen hidden">
-        <h1>Architecture</h1>
-        <p style="margin-bottom: 25px;">Select an industry-optimized framework.</p>
-        
-        <div class="library-grid">
-            <!-- Premium -->
-            <div class="preset-card" onclick="app.usePreset('corporate')">
-                <div class="pro-badge lock-icon"><i class="fas fa-lock"></i></div>
-                <i class="fas fa-briefcase main-icon"></i><h3>Executive</h3>
-            </div>
-            <div class="preset-card" onclick="app.usePreset('healthcare')">
-                <div class="pro-badge lock-icon"><i class="fas fa-lock"></i></div>
-                <i class="fas fa-heartbeat main-icon"></i><h3>Healthcare</h3>
-            </div>
-            <div class="preset-card" onclick="app.usePreset('pm')">
-                <div class="pro-badge lock-icon"><i class="fas fa-lock"></i></div>
-                <i class="fas fa-tasks main-icon"></i><h3>Project Mgr</h3>
-            </div>
-            <div class="preset-card" onclick="app.usePreset('data')">
-                <div class="pro-badge lock-icon"><i class="fas fa-lock"></i></div>
-                <i class="fas fa-chart-network main-icon"></i><h3>Data Sci</h3>
-            </div>
-            
-            <!-- Free -->
-            <div class="preset-card" onclick="app.usePreset('tech')">
-                <i class="fas fa-code main-icon"></i><h3>Engineering</h3>
-            </div>
-            <div class="preset-card" onclick="app.usePreset('creative')">
-                <i class="fas fa-pen-nib main-icon"></i><h3>Creative</h3>
-            </div>
-            <div class="preset-card" onclick="app.usePreset('student')">
-                <i class="fas fa-graduation-cap main-icon"></i><h3>Academic</h3>
-            </div>
-            <div class="preset-card" onclick="app.usePreset('blank')">
-                <i class="fas fa-file main-icon"></i><h3>Blank</h3>
-            </div>
-        </div>
-    </div>
-
-    <!-- 4. ATS ENGINE (BUILDER) -->
-    <div id="screen-builder" class="screen hidden">
-        <div class="ats-header">
-            <div>
-                <h2 style="font-size: 1.2rem; margin:0;">ATS Health Score</h2>
-                <p style="font-size: 0.8rem; margin-top:4px;">Keywords & Formatting</p>
-            </div>
-            <div class="ats-score-container" onclick="app.toast('Based on metrics, action verbs, and completeness.', 'info')">
-                <svg class="ats-svg"><circle class="ats-circle-bg" cx="30" cy="30" r="26"></circle><circle class="ats-circle" id="ats-ring" cx="30" cy="30" r="26"></circle></svg>
-                <div class="ats-text" id="ats-number">0</div>
-            </div>
-        </div>
-
-        <button class="btn btn-gold" style="margin-bottom: 20px;" onclick="app.triggerMagic()">
-            <i class="fas fa-wand-magic-sparkles"></i> AI Smart Enhance <span class="pro-text-badge lock-icon" style="margin-left: auto; border-color:#000;"><i class="fas fa-lock"></i> PRO</span>
-        </button>
-
-        <div class="template-selector" id="template-selector">
-            <div class="template-option active" onclick="app.setTemplate('minimal')">Standard ATS</div>
-            <div class="template-option" onclick="app.setTemplate('sidebar')">Modern Sidebar</div>
-            <div class="template-option" onclick="app.setTemplate('executive')">Executive Form <span class="lock-icon" style="color:var(--gold-solid); margin-left:4px;"><i class="fas fa-lock"></i></span></div>
-        </div>
-
-        <div id="builder-forms">
-            <div class="card builder-section active">
-                <h3>Profile</h3>
-                <div class="input-group"><input type="text" id="b-name" class="input-field" placeholder="Full Legal Name" oninput="app.updateDraft()"></div>
-                <div class="input-group"><input type="text" id="b-role" class="input-field" placeholder="Target Job Title" oninput="app.updateDraft()"></div>
-                <div class="input-group"><input type="email" id="b-email" class="input-field" placeholder="Email Address" oninput="app.updateDraft()"></div>
-                <div class="input-group"><input type="tel" id="b-phone" class="input-field" placeholder="Phone Number" oninput="app.updateDraft()"></div>
-                <div class="input-group"><input type="url" id="b-linkedin" class="input-field" placeholder="LinkedIn URL" oninput="app.updateDraft()"></div>
-                <div class="input-group"><input type="text" id="b-location" class="input-field" placeholder="City, State" oninput="app.updateDraft()"></div>
-                <div class="input-group"><textarea id="b-summary" class="input-field" placeholder="Professional Summary (3-4 impactful sentences)." oninput="app.updateDraft()"></textarea></div>
-            </div>
-
-            <div class="card builder-section">
-                <h3>Experience <button class="btn btn-primary" style="width:32px; height:32px; padding:0; border-radius:8px; margin:0;" onclick="app.addArrayItem('experience')"><i class="fas fa-plus"></i></button></h3>
-                <div id="b-experience-container"></div>
-            </div>
-
-            <div class="card builder-section">
-                <h3>Education <button class="btn btn-primary" style="width:32px; height:32px; padding:0; border-radius:8px; margin:0;" onclick="app.addArrayItem('education')"><i class="fas fa-plus"></i></button></h3>
-                <div id="b-education-container"></div>
-            </div>
-
-            <div class="card builder-section">
-                <h3>Skills</h3>
-                <div class="input-group"><textarea id="b-skills" class="input-field" placeholder="Comma-separated skills (e.g. Python, Agile, Leadership)" oninput="app.updateDraft()"></textarea></div>
-            </div>
-
-            <div class="card builder-section">
-                <h3>Projects <button class="btn btn-primary" style="width:32px; height:32px; padding:0; border-radius:8px; margin:0;" onclick="app.addArrayItem('projects')"><i class="fas fa-plus"></i></button></h3>
-                <div id="b-projects-container"></div>
-            </div>
-            
-            <div class="card builder-section">
-                <h3>Certifications <button class="btn btn-primary" style="width:32px; height:32px; padding:0; border-radius:8px; margin:0;" onclick="app.addArrayItem('certifications')"><i class="fas fa-plus"></i></button></h3>
-                <div id="b-certifications-container"></div>
-            </div>
-        </div>
-
-        <!-- Preview Modal -->
-        <div id="preview-area" class="hidden" style="margin-top: 20px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                <h3 style="margin:0; font-size:1.1rem;">Live Document</h3>
-                <button class="btn btn-primary" style="width:auto; padding:10px 16px; margin:0; font-size:0.85rem;" onclick="app.exportPDF()"><i class="fas fa-download"></i> Save PDF</button>
-            </div>
-            <div class="live-preview-box" id="live-preview-content"></div>
-            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:10px; text-align:center;"><i class="fas fa-info-circle"></i> Best exported from Desktop. Margins will automatically format for standard A4.</p>
-        </div>
-    </div>
-
-    <!-- 5. VAULT (HISTORY) -->
-    <div id="screen-history" class="screen hidden">
-        <h1>Document Vault</h1>
-        <p style="margin-bottom: 25px;">Secure local storage.</p>
-        <div id="history-list" style="display: flex; flex-direction: column; gap: 15px;"></div>
-    </div>
-
-    <!-- 6. CONFIG (SETTINGS) -->
-    <div id="screen-profile" class="screen hidden">
-        <h1>Configuration</h1>
-        <div class="card" style="margin-top: 20px;">
-            <div class="input-group">
-                <label>Account Name</label>
-                <input type="text" id="p-name" class="input-field" oninput="app.updateProfile()">
-            </div>
-            <div class="input-group" style="margin-bottom:0;">
-                <label>Email</label>
-                <input type="email" id="p-email" class="input-field" disabled style="opacity: 0.5;">
-            </div>
-        </div>
-        
-        <h3 style="font-size: 1rem; margin: 30px 0 15px 0;">Data Management</h3>
-        <button class="btn" onclick="app.saveResume()"><i class="fas fa-save"></i> Force Save Checkpoint</button>
-        <button class="btn" onclick="app.exportData()"><i class="fas fa-download"></i> Backup Workspace (JSON)</button>
-        <button class="btn" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.2);" onclick="app.clearData()"><i class="fas fa-trash"></i> Erase All Local Data</button>
-        
-        <button class="btn" style="margin-top:30px;" onclick="app.logout()"><i class="fas fa-sign-out-alt"></i> Disconnect Session</button>
-    </div>
-
-    <!-- 7. CREATOR TAB (Professionalized) -->
-    <div id="screen-creator" class="screen hidden">
-        <div style="text-align: center; padding-top: 5vh;">
-            <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--bg-surface); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 20px auto; border: 1px solid rgba(255,255,255,0.1);"><i class="fas fa-laptop-code"></i></div>
-            <h1 style="font-size: 2rem;">Aura Engine</h1>
-            <p style="margin-bottom: 40px;">Architected by <b style="color:white;">BHAT BOYKA</b></p>
-            
-            <div class="card" style="text-align: left;">
-                <h3 style="font-size: 1.1rem; margin-bottom: 15px;">Support & Connect</h3>
-                <a href="https://youtube.com/@aathir_hussain_bhat.?si=28tBVXAnqc0qJfAQ" target="_blank" class="btn" style="justify-content: flex-start; padding: 12px;"><i class="fab fa-youtube" style="width: 25px; text-align: center; color:var(--gold-solid);"></i> YouTube Hub</a>
-                <a href="https://github.com/Aathir-Hussain-Bhat" target="_blank" class="btn" style="justify-content: flex-start; padding: 12px;"><i class="fab fa-github" style="width: 25px; text-align: center; color:var(--gold-solid);"></i> Open Source</a>
-                <a href="https://x.com/bhatboyka" target="_blank" class="btn" style="justify-content: flex-start; padding: 12px;"><i class="fab fa-twitter" style="width: 25px; text-align: center; color:var(--gold-solid);"></i> X (Twitter)</a>
-                <a href="https://share.google/05cqDTY08eQEp74MH" target="_blank" class="btn" style="justify-content: flex-start; padding: 12px;"><i class="fab fa-instagram" style="width: 25px; text-align: center; color:var(--gold-solid);"></i> Instagram</a>
-            </div>
-            
-            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 20px;">Version 2.0 Enterprise. Locally executed.</p>
-        </div>
-    </div>
-
-    <!-- 8. PREMIUM CHECKOUT (STRIPE STYLE) -->
-    <div id="screen-premium" class="screen hidden">
-        <div class="pricing-header">
-            <h1 style="font-size: 2.5rem; color: var(--gold-solid);"><i class="fas fa-crown"></i> PRO</h1>
-            <p>One-time payment. Lifetime access.</p>
-        </div>
-        
-        <div class="pricing-card">
-            <h2 style="font-size: 2.2rem; margin-bottom: 5px;">₹49 <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 400;">/ lifetime</span></h2>
-            
-            <ul class="feature-list">
-                <li><i class="fas fa-check-circle"></i> Aura Cover Letter Generator</li>
-                <li><i class="fas fa-check-circle"></i> AI Smart Action-Verb Enhancer</li>
-                <li><i class="fas fa-check-circle"></i> Executive ATS Templates</li>
-                <li><i class="fas fa-check-circle"></i> 5 Elite Industry Frameworks</li>
-            </ul>
-
-            <div class="qr-container">
-                <img id="upi-qr" src="" alt="Secure UPI QR">
-            </div>
-
-            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-                <a href="#" id="link-gpay" class="btn" style="flex:1; padding:12px; font-size:0.9rem; background:#111;"><i class="fab fa-google-pay" style="font-size: 1.2rem;"></i> GPay</a>
-                <a href="#" id="link-phonepe" class="btn" style="flex:1; padding:12px; font-size:0.9rem; background:#111;">PhonePe</a>
-            </div>
-
-            <label style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; display: block;">Verify Transaction ID (12-Digit UTR)</label>
-            <input type="number" id="upi-utr" class="input-field" style="text-align: center; font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 15px;" placeholder="000000000000">
-            <button class="btn btn-gold" onclick="app.verifyPayment()"><i class="fas fa-lock"></i> Secure Unlock</button>
-            
-            <div class="secure-badge"><i class="fas fa-shield-alt"></i> NPCI Authenticated Gateway Simulation</div>
-        </div>
-    </div>
-
-    <!-- 9. COVER LETTER BUILDER (PRO FEATURE) -->
-    <div id="screen-coverletter" class="screen hidden">
-        <h1>Cover Letter</h1>
-        <p style="margin-bottom: 20px;">Generate targeted applications.</p>
-        
-        <div class="card">
-            <div class="input-group">
-                <label>Target Company</label>
-                <input type="text" id="cl-company" class="input-field" placeholder="e.g. Google">
-            </div>
-            <div class="input-group">
-                <label>Hiring Manager Name (Optional)</label>
-                <input type="text" id="cl-manager" class="input-field" placeholder="e.g. Hiring Team">
-            </div>
-            <button class="btn btn-primary" onclick="app.generateCoverLetter()"><i class="fas fa-magic"></i> Auto-Draft Letter</button>
-        </div>
-
-        <div id="cl-output-area" class="hidden">
-            <div class="card">
-                <textarea id="cl-result" class="input-field" style="min-height: 400px; font-family: 'Inter', sans-serif; font-size:0.9rem; line-height: 1.6;"></textarea>
-                <button class="btn btn-gold" style="margin-top: 15px;" onclick="app.copyCoverLetter()"><i class="fas fa-copy"></i> Copy to Clipboard</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- FAB -->
-    <div class="fab hidden" id="fab" onclick="app.togglePreview()"><i class="fas fa-eye"></i></div>
-
-    <!-- SAAS DOCK NAV -->
-    <div class="bottom-nav hidden" id="bottom-nav">
-        <div class="nav-item active" onclick="app.navigate('home')" data-target="home"><i class="fas fa-home"></i></div>
-        <div class="nav-item" onclick="app.navigate('library')" data-target="library"><i class="fas fa-layer-group"></i></div>
-        <div class="nav-item" onclick="app.navigate('builder')" data-target="builder"><i class="fas fa-pen-nib"></i></div>
-        <div class="nav-item" onclick="app.navigate('history')" data-target="history"><i class="fas fa-folder-open"></i></div>
-        <div class="nav-item" onclick="app.navigate('profile')" data-target="profile"><i class="fas fa-cog"></i></div>
-        <div class="nav-item" onclick="app.navigate('creator')" data-target="creator"><i class="fas fa-code"></i></div>
-    </div>
-
-</div>
-
-<!-- EXPORT CONTAINER -->
-<div id="print-container"></div>
+<div class="toast" id="toast"></div>
 
 <script>
-    const app = {
-        state: { user: null, email: null, resumes:[], currentDraft: null, previewOpen: false, isPremium: false, usedUTRs:[] },
-        currentScreen: '',
-        tabsOrder:['home', 'library', 'builder', 'history', 'profile', 'creator', 'premium', 'coverletter'],
-        
-        // UPI DETAILS
-        upiID: "aathirhussain019@okhdfcbank",
-        upiName: "AuraCV Enterprise",
-        upiAmount: "49.00",
-        
-        dictionary: { "\\bmade\\b": "engineered", "\\bhelped\\b": "facilitated", "\\bworked on\\b": "spearheaded", "\\bbuilt\\b": "architected", "\\bgot\\b": "secured", "\\bdid\\b": "executed", "\\bgood\\b": "proficient", "\\bused\\b": "leveraged", "\\bfixed\\b": "resolved", "\\bmanaged\\b": "orchestrated", "\\bchanged\\b": "optimized", "\\bstarted\\b": "initiated", "\\bled\\b": "directed", "\\btried\\b": "strategized" },
+const KEY='auracv-studio-v2';
+const templates=[
+{id:'minimal',name:'Universal',field:'Any field',note:'Clean ATS',guidance:'A balanced starting point for most roles. Lead with the outcomes a hiring team needs to scan first.'},
+{id:'sidebar',name:'Creative & UX',field:'Design · Product · Media',note:'Portfolio-led',guidance:'Give your craft a point of view, then use projects and links to show the work behind it.'},
+{id:'executive',name:'Leadership',field:'Executive · Consulting',note:'Compact authority',guidance:'Keep the page decisive: scope, team size, commercial impact, and the decisions you owned.'},
+{id:'engineering',name:'Engineering & Data',field:'Software · Data · IT',note:'Evidence-first',guidance:'Translate systems work into scale, reliability, performance, and the measurable change your code enabled.'},
+{id:'marketing',name:'Marketing & Growth',field:'Brand · Content · Growth',note:'Campaign-ready',guidance:'Make audience, channel, and lift visible. Strong metrics turn creative work into business evidence.'},
+{id:'healthcare',name:'Healthcare & Science',field:'Clinical · Research · Pharma',note:'Credential-forward',guidance:'Put credentials, protocols, specialisms, and patient or research outcomes where they can be found quickly.'},
+{id:'legal',name:'Legal & Policy',field:'Law · Compliance · Public sector',note:'Structured',guidance:'Use precise language and clear matter, policy, or risk outcomes. Accuracy and trust are the visual language.'},
+{id:'education',name:'Education & Nonprofit',field:'Teaching · Social impact',note:'Mission-led',guidance:'Connect your responsibilities to learners, communities, grants, programs, or people served.'},
+{id:'operations',name:'Operations & Finance',field:'Finance · Ops · Supply chain',note:'Metrics-led',guidance:'Show the systems you improved: cost, speed, controls, forecasts, and the scale of operations you supported.'}
+];
 
-        init() {
-            document.getElementById('date-display').innerText = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
-            
-            setTimeout(() => {
-                document.getElementById('screen-loading').classList.add('fade-out');
-                setTimeout(() => {
-                    document.getElementById('screen-loading').style.display = 'none';
-                    document.getElementById('app').classList.remove('hidden');
-                    document.getElementById('app').classList.add('fade-in');
-                    this.loadData();
-                    this.initUPI();
-                    if (this.state.user) {
-                        this.navigate('home');
-                        this.applyPremiumUI();
-                    } else {
-                        this.navigate('login');
-                    }
-                }, 500);
-            }, 1500);
-            
-            this.updateDraft = this.debounce(this.processDraftUpdate.bind(this), 500);
-            
-            document.addEventListener("visibilitychange", () => {
-                if (document.visibilityState === "visible" && this.currentScreen === 'premium') {
-                    const utrInput = document.getElementById('upi-utr');
-                    if(utrInput) utrInput.focus();
-                }
-            });
-        },
+let state={
+  template:'minimal',
+  personal:{name:'',role:'',email:'',phone:'',location:'',linkedin:'',summary:''},
+  experience:[],education:[],projects:[],certifications:[],
+  skills:'',coverLetter:{company:'',hiringManager:'',body:''}
+};
 
-        haptic(time = 30) { if(navigator.vibrate) navigator.vibrate(time); },
+let currentStep=1;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-        toast(msg, icon = 'check-circle') {
-            const container = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            el.className = 'toast';
-            el.innerHTML = `<i class="fas fa-${icon}" style="color:var(--gold-solid); font-size:1.2rem;"></i> <span>${msg}</span>`;
-            container.appendChild(el);
-            setTimeout(() => el.remove(), 3500);
-        },
+function notify(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.style.display='none',2400)}
 
-        debounce(func, wait) { let timeout; return function(...args) { clearTimeout(timeout); timeout = setTimeout(() => func.apply(this, args), wait); }; },
+function showView(view){
+  $('landingView').style.display=view==='landing'?'':'none';
+  $('wizardView').style.display=view==='wizard'?'':'none';
+}
 
-        scrollToAuth() {
-            this.haptic(30);
-            document.getElementById('auth-section').scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => {
-                document.getElementById('login-name').focus();
-            }, 500);
-        },
+function showStep(n){
+  currentStep=n;
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  $(`step${n}`).classList.add('active');
+  $('stepIndicator').textContent=`Step ${n} of 4`;
+  $('progressFill').style.width=`${(n/4)*100}%`;
+  document.querySelectorAll('.progress-step').forEach((s,i)=>{
+    s.classList.remove('active','done');
+    if(i+1<n)s.classList.add('done');
+    if(i+1===n)s.classList.add('active');
+  });
+  $('backBtn').style.visibility=n===1?'hidden':'visible';
+  $('continueBtn').textContent=n===4?'Save CV':'Continue';
+  if(n===4){updateReadiness();updateSummaryEnhance();}
+  $('wizardView').scrollIntoView({behavior:'smooth',block:'start'});
+  render();
+}
 
-        loadData() {
-            const data = localStorage.getItem('auraCV_saas');
-            if (data) {
-                const parsed = JSON.parse(data);
-                this.state.user = parsed.user;
-                this.state.email = parsed.email || '';
-                this.state.resumes = parsed.resumes ||[];
-                this.state.isPremium = parsed.isPremium || false;
-                this.state.usedUTRs = parsed.usedUTRs ||[];
-            }
-        },
-        saveData() { localStorage.setItem('auraCV_saas', JSON.stringify(this.state)); },
+function renderTemplates(){
+  $('templates').innerHTML=templates.map(t=>`<button class="template-option ${state.template===t.id?'selected':''}" data-template="${t.id}"><span class="mini ${t.id}"><i></i><i></i><i></i><i></i></span><span><strong>${t.name}</strong><small>${t.field}</small><em>${t.note}</em></span></button>`).join('');
+  const t=templates.find(x=>x.id===state.template)||templates[0];
+  $('guidance').innerHTML=`<div><b>${t.name} frame · ${t.field}</b><p>${t.guidance}</p></div>`;
+  $('templates').querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>{
+    state.template=b.dataset.template;renderTemplates();render();save(false);
+  });
+}
 
-        login() {
-            this.haptic(40);
-            const name = document.getElementById('login-name').value.trim();
-            const email = document.getElementById('login-email').value.trim();
-            if (name && email) { 
-                this.state.user = name; 
-                this.state.email = email;
-                this.saveData(); 
-                this.navigate('home'); 
-                this.applyPremiumUI(); 
-                this.toast(`Workspace configured for ${name}`); 
-            } else {
-                this.toast("Please complete all fields.", "exclamation-triangle");
-            }
-        },
-        logout() { this.haptic(50); this.state.user = null; this.state.email = null; this.saveData(); this.navigate('login'); },
+function renderExperience(){
+  $('experience').innerHTML=state.experience.length?state.experience.map((x,i)=>`<div class="item"><button class="remove" data-remove-exp="${i}" aria-label="Remove">×</button><div class="form-grid"><div class="field"><label>Role</label><input data-exp="${i}" data-key="role" value="${esc(x.role)}" placeholder="Product designer"></div><div class="field"><label>Company</label><input data-exp="${i}" data-key="company" value="${esc(x.company)}" placeholder="Northstar"></div><div class="field"><label>Dates</label><input data-exp="${i}" data-key="date" value="${esc(x.date)}" placeholder="2022 — Present"></div><div class="field full"><label>Outcome-led bullets (one per line)</label><textarea data-exp="${i}" data-key="desc" placeholder="Improved onboarding conversion by 28%&#10;Partnered with 4 teams to ship a clearer flow">${esc(x.desc)}</textarea></div></div></div>`).join(''):'<div class="empty">Add your first role. One bullet per line works best.</div>';
+  bindDynamic('[data-exp]','experience','remove-exp');
+}
 
-        navigate(screenId) {
-            this.haptic(15);
-            let oldIndex = this.tabsOrder.indexOf(this.currentScreen);
-            let newIndex = this.tabsOrder.indexOf(screenId);
-            let animClass = 'fade-in';
-            if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) { animClass = newIndex > oldIndex ? 'slide-in-right' : 'slide-in-left'; }
+function renderEducation(){
+  $('education').innerHTML=state.education.length?state.education.map((x,i)=>`<div class="item"><button class="remove" data-remove-edu="${i}" aria-label="Remove">×</button><div class="form-grid"><div class="field"><label>Degree / qualification</label><input data-edu="${i}" data-key="degree" value="${esc(x.degree)}" placeholder="B.A. in Design"></div><div class="field"><label>Institution</label><input data-edu="${i}" data-key="institution" value="${esc(x.institution)}" placeholder="University name"></div><div class="field"><label>Dates</label><input data-edu="${i}" data-key="date" value="${esc(x.date)}" placeholder="2016 — 2020"></div><div class="field full"><label>Notes (optional)</label><textarea data-edu="${i}" data-key="notes" placeholder="Honours, relevant coursework, or achievements">${esc(x.notes)}</textarea></div></div></div>`).join(''):'<div class="empty">Add your education history.</div>';
+  bindDynamic('[data-edu]','education','remove-edu');
+}
 
-            this.currentScreen = screenId;
+function renderProjects(){
+  $('projects').innerHTML=state.projects.length?state.projects.map((x,i)=>`<div class="item"><button class="remove" data-remove-proj="${i}" aria-label="Remove">×</button><div class="form-grid"><div class="field"><label>Project name</label><input data-proj="${i}" data-key="name" value="${esc(x.name)}" placeholder="Community archive"></div><div class="field"><label>Link</label><input data-proj="${i}" data-key="url" value="${esc(x.url)}" placeholder="project.site"></div><div class="field full"><label>What changed because of it?</label><textarea data-proj="${i}" data-key="desc" placeholder="Designed and launched a searchable archive used by 2,000 people">${esc(x.desc)}</textarea></div></div></div>`).join(''):'<div class="empty">Add a project to show the proof behind your work.</div>';
+  bindDynamic('[data-proj]','projects','remove-proj');
+}
 
-            document.querySelectorAll('.screen:not(#screen-loading)').forEach(el => { el.classList.add('hidden'); el.classList.remove('fade-in', 'slide-in-right', 'slide-in-left'); });
-            const target = document.getElementById(`screen-${screenId}`);
-            target.classList.remove('hidden'); target.classList.add(animClass); window.scrollTo(0,0);
+function renderCerts(){
+  $('certifications').innerHTML=state.certifications.length?state.certifications.map((x,i)=>`<div class="item"><button class="remove" data-remove-cert="${i}" aria-label="Remove">×</button><div class="form-grid"><div class="field"><label>Certification name</label><input data-cert="${i}" data-key="name" value="${esc(x.name)}" placeholder="AWS Solutions Architect"></div><div class="field"><label>Issuer</label><input data-cert="${i}" data-key="issuer" value="${esc(x.issuer)}" placeholder="Amazon Web Services"></div><div class="field"><label>Date</label><input data-cert="${i}" data-key="date" value="${esc(x.date)}" placeholder="2023"></div><div class="field"><label>Link (optional)</label><input data-cert="${i}" data-key="url" value="${esc(x.url)}" placeholder="credential URL"></div></div></div>`).join(''):'<div class="empty">Add certifications, licenses, or training.</div>';
+  bindDynamic('[data-cert]','certifications','remove-cert');
+}
 
-            const nav = document.getElementById('bottom-nav');
-            const fab = document.getElementById('fab');
-            if (['login', 'premium', 'coverletter'].includes(screenId)) { 
-                nav.classList.add('hidden'); fab.classList.add('hidden'); 
-                if(screenId === 'coverletter') nav.classList.remove('hidden'); // Keep nav on cover letter
-            } else {
-                nav.classList.remove('hidden');
-                document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-                const activeNav = document.querySelector(`.nav-item[data-target="${screenId}"]`);
-                if(activeNav) activeNav.classList.add('active');
-                if(screenId === 'builder') fab.classList.remove('hidden'); else fab.classList.add('hidden');
-            }
-
-            if (screenId === 'home') this.renderHome();
-            if (screenId === 'history') this.renderHistory();
-            if (screenId === 'profile') {
-                document.getElementById('p-name').value = this.state.user || '';
-                document.getElementById('p-email').value = this.state.email || '';
-            }
-        },
-
-        renderHome() {
-            const welcomeMsg = document.getElementById('welcome-msg');
-            if(welcomeMsg && this.state.user) welcomeMsg.innerText = `Hello, ${this.state.user.split(' ')[0]}`;
-            
-            const emptyState = document.getElementById('home-empty-state');
-            const activeState = document.getElementById('home-active-state');
-            
-            if(this.state.resumes.length === 0) {
-                if(emptyState) emptyState.classList.remove('hidden');
-                if(activeState) activeState.classList.add('hidden');
-            } else {
-                if(emptyState) emptyState.classList.add('hidden');
-                if(activeState) activeState.classList.remove('hidden');
-                
-                const statTotal = document.getElementById('stat-total');
-                if(statTotal) statTotal.innerText = this.state.resumes.length;
-                const statLast = document.getElementById('stat-last');
-                if(statLast) statLast.innerText = this.state.resumes[0].date;
-            }
-        },
-
-        updateProfile() { 
-            const pName = document.getElementById('p-name');
-            if(pName) { this.state.user = pName.value; this.saveData(); }
-        },
-
-        /* ================= PREMIUM GATEWAY ================= */
-        initUPI() {
-            const upiString = `upi://pay?pa=${encodeURIComponent(this.upiID)}&pn=${encodeURIComponent(this.upiName)}&am=${this.upiAmount}&cu=INR`;
-            document.getElementById('upi-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}&color=000000&bgcolor=ffffff`;
-            document.getElementById('link-gpay').href = `gpay://upi/pay?pa=${this.upiID}&pn=${encodeURIComponent(this.upiName)}&am=${this.upiAmount}&cu=INR`;
-            document.getElementById('link-phonepe').href = `phonepe://pay?pa=${this.upiID}&pn=${encodeURIComponent(this.upiName)}&am=${this.upiAmount}&cu=INR`;
-        },
-
-        verifyPayment() {
-            this.haptic(30);
-            const utr = document.getElementById('upi-utr').value.trim();
-            if(!/^\d{12}$/.test(utr)) { this.toast("Invalid UTR.", "exclamation-triangle"); return; }
-
-            const today = new Date();
-            const yesterday = new Date(today); yesterday.setDate(yesterday.getDate() - 1);
-            const getJulianPrefix = (d) => {
-                const yearDigit = d.getFullYear().toString().slice(-1);
-                const start = new Date(d.getFullYear(), 0, 0);
-                const diff = (d - start) + ((start.getTimezoneOffset() - d.getTimezoneOffset()) * 60 * 1000);
-                return yearDigit + Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(3, '0');
-            };
-
-            const p1 = getJulianPrefix(today); const p2 = getJulianPrefix(yesterday);
-            if(!utr.startsWith(p1) && !utr.startsWith(p2)) { this.toast("Invalid UTR.", "times-circle"); return; }
-            if(this.state.usedUTRs && this.state.usedUTRs.includes(utr)) { this.toast("Invalid UTR.", "times-circle"); return; }
-            
-            this.toast("Authenticating...", "spinner fa-spin");
-            document.getElementById('upi-utr').disabled = true;
-            
-            setTimeout(() => {
-                document.getElementById('upi-utr').disabled = false;
-                this.haptic([50, 100, 150]);
-                this.state.isPremium = true;
-                if(!this.state.usedUTRs) this.state.usedUTRs =[];
-                this.state.usedUTRs.push(utr);
-                this.saveData();
-                this.toast("Authentication Successful. Welcome to Pro.", "crown");
-                this.applyPremiumUI();
-                this.navigate('home');
-            }, 2500);
-        },
-
-        applyPremiumUI() {
-            if(this.state.isPremium) {
-                document.querySelectorAll('.lock-icon').forEach(el => el.style.display = 'none');
-                const upsell = document.getElementById('home-upsell'); if(upsell) upsell.style.display = 'none';
-                const proBadge = document.getElementById('home-pro-badge'); if(proBadge) proBadge.classList.remove('hidden');
-            }
-        },
-
-        checkPremiumAccess(featureName) {
-            if(!this.state.isPremium) { this.toast(`${featureName} is a PRO feature.`, "lock"); this.navigate('premium'); return false; }
-            return true;
-        },
-
-        /* ================= COVER LETTER ENGINE ================= */
-        openCoverLetterBuilder() {
-            this.haptic(20);
-            if(!this.checkPremiumAccess('Cover Letter Generator')) return;
-            this.navigate('coverletter');
-        },
-
-        generateCoverLetter() {
-            this.haptic(30);
-            const company = document.getElementById('cl-company').value || "[Company Name]";
-            const manager = document.getElementById('cl-manager').value || "Hiring Manager";
-            const d = this.state.resumes.length > 0 ? this.state.resumes[0] : (this.state.currentDraft || { personal: {name: this.state.user, role: 'Professional', email: this.state.email, phone: ''}, skills: 'my diverse skill set' });
-            
-            const p = d.personal;
-            const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-            
-            const letter = `${p.name}\n${p.email} | ${p.phone}\n\n${date}\n\n${manager}\n${company}\n\nDear ${manager},\n\nI am writing to express my strong interest in joining ${company} as a ${p.role || 'professional'}. With my background in the industry and a proven track record of delivering high-quality results, I am confident in my ability to contribute effectively to your team.\n\nThroughout my career, I have honed my expertise in ${d.skills ? d.skills.split(',').slice(0,3).join(', ') : 'strategic problem-solving and execution'}. What draws me to ${company} is your commitment to innovation and excellence, which aligns perfectly with my professional values.\n\nI would welcome the opportunity to discuss how my background, skills, and certifications can benefit your organization. Please find my resume attached for your review.\n\nThank you for your time and consideration.\n\nSincerely,\n\n${p.name}`;
-
-            document.getElementById('cl-result').value = letter;
-            document.getElementById('cl-output-area').classList.remove('hidden');
-            this.toast("Cover Letter Generated.", "check");
-        },
-
-        copyCoverLetter() {
-            this.haptic(20);
-            const text = document.getElementById('cl-result').value;
-            navigator.clipboard.writeText(text).then(() => { this.toast("Copied to clipboard!", "copy"); });
-        },
-
-        /* ================= BUILDER LOGIC ================= */
-        createNewDraft(silent = false) {
-            this.haptic(20);
-            this.state.currentDraft = {
-                id: Date.now().toString(), date: new Date().toLocaleDateString(), template: 'minimal',
-                personal: { name: this.state.user, role: '', email: this.state.email, phone: '', location: '', linkedin: '', summary: '' },
-                experience:[], education:[], skills: '', projects:[], certifications:[]
-            };
-            this.populateBuilder();
-            if(!silent) this.toast("Engine initialized.", "file-alt");
-        },
-
-        usePreset(type) {
-            this.haptic(20);
-            const proPresets =['corporate', 'healthcare', 'pm', 'data'];
-            if(proPresets.includes(type) && !this.checkPremiumAccess('Elite Frameworks')) return;
-
-            this.createNewDraft(true); const d = this.state.currentDraft;
-            
-            if (type === 'corporate') {
-                d.personal.role = "Director of Operations"; d.personal.summary = "Results-driven executive with proven success in optimizing operations. Secured 20% cost reduction and orchestrated global teams.";
-                d.experience.push({ company: "Global Corp", role: "Director of Operations", date: "2018 - Present", desc: "• Orchestrated new supply chain protocol, saving $1.2M annually.\n• Directed team of 45 across 3 continents." });
-            } else if (type === 'tech') {
-                d.personal.role = "Software Engineer"; d.personal.summary = "Dedicated self-learner with a background in Computer Science. Delivered highly scalable architectures.";
-                d.skills = "JavaScript, React, Node.js, Agile, SQL";
-                d.experience.push({ company: "Star Tech", role: "Software Engineer", date: "2019 - Present", desc: "• Developed APIs serving 5M+ requests.\n• Reduced latency by 40%." });
-            } else if (type === 'blank') {
-                // do nothing
-            }
-            
-            this.populateBuilder(); this.navigate('builder'); this.toast("Framework applied.", "magic");
-        },
-
-        populateBuilder() {
-            const d = this.state.currentDraft;['name','role','email','phone','location','linkedin','summary'].forEach(f => {
-                const el = document.getElementById(`b-${f}`); if(el) el.value = d.personal[f] || '';
-            });
-            document.getElementById('b-skills').value = d.skills || '';
-            
-            document.querySelectorAll('.template-option').forEach(el => el.classList.remove('active'));
-            if(d.template === 'sidebar') document.querySelectorAll('.template-option')[1].classList.add('active');
-            else if(d.template === 'executive') document.querySelectorAll('.template-option')[2].classList.add('active');
-            else document.querySelectorAll('.template-option')[0].classList.add('active');
-
-            this.renderArrays(); this.updateATS();
-            document.getElementById('preview-area').classList.add('hidden'); this.state.previewOpen = false;
-            document.getElementById('fab').innerHTML = '<i class="fas fa-eye"></i>';
-        },
-
-        processDraftUpdate() {
-            if (!this.state.currentDraft) return; const d = this.state.currentDraft;['name','role','email','phone','location','linkedin','summary'].forEach(f => {
-                const el = document.getElementById(`b-${f}`); if(el) d.personal[f] = el.value;
-            });
-            d.skills = document.getElementById('b-skills').value; this.updateATS(); if(this.state.previewOpen) this.refreshPreview();
-        },
-
-        setTemplate(tpl) {
-            this.haptic(20);
-            if(tpl === 'executive' && !this.checkPremiumAccess('Executive Template')) return;
-
-            this.state.currentDraft.template = tpl;
-            document.querySelectorAll('.template-option').forEach(el => el.classList.remove('active'));
-            const options = document.querySelectorAll('.template-option');
-            if(tpl === 'minimal') options[0].classList.add('active');
-            if(tpl === 'sidebar') options[1].classList.add('active');
-            if(tpl === 'executive') options[2].classList.add('active');
-            if(this.state.previewOpen) this.refreshPreview();
-        },
-
-        addArrayItem(type) {
-            this.haptic(20); const schema = { experience: { company: '', role: '', date: '', desc: '' }, education: { school: '', degree: '', date: '' }, projects: { name: '', url: '', desc: '' }, certifications: { name: '', issuer: '', date: '' } };
-            this.state.currentDraft[type] = this.state.currentDraft[type] ||[]; this.state.currentDraft[type].unshift(schema[type]);
-            this.renderArrays(); this.processDraftUpdate();
-        },
-
-        removeArrayItem(type, index) { this.haptic(30); this.state.currentDraft[type].splice(index, 1); this.renderArrays(); this.processDraftUpdate(); },
-        updateArrayItem(type, index, field, value) { this.state.currentDraft[type][index][field] = value; this.updateDraft(); },
-
-        renderArrays() {
-            const renderInputs = (type, fields, placeholders) => {
-                const container = document.getElementById(`b-${type}-container`); if(!container) return; container.innerHTML = '';
-                (this.state.currentDraft[type] ||[]).forEach((item, i) => {
-                    let html = `<div class="array-item"><button class="remove-btn" onclick="app.removeArrayItem('${type}', ${i})"><i class="fas fa-trash"></i></button>`;
-                    fields.forEach((f, idx) => {
-                        if (f === 'desc') html += `<div class="input-group"><textarea class="input-field" placeholder="${placeholders[idx]}" oninput="app.updateArrayItem('${type}', ${i}, '${f}', this.value)">${item[f]}</textarea></div>`;
-                        else html += `<div class="input-group"><input type="text" class="input-field" placeholder="${placeholders[idx]}" value="${item[f]}" oninput="app.updateArrayItem('${type}', ${i}, '${f}', this.value)"></div>`;
-                    }); html += `</div>`; container.innerHTML += html;
-                });
-            };
-            renderInputs('experience',['company', 'role', 'date', 'desc'],['Company', 'Job Title', 'Dates', 'Bullet points (Use % and $)']);
-            renderInputs('education',['school', 'degree', 'date'],['Institution', 'Degree', 'Year']);
-            renderInputs('projects',['name', 'url', 'desc'],['Project Name', 'Link', 'Description']);
-            renderInputs('certifications',['name', 'issuer', 'date'],['Title', 'Issuer', 'Dates']);
-        },
-
-        triggerMagic() {
-            if(!this.checkPremiumAccess('AI Smart Enhance')) return;
-            this.haptic([40, 60]); this.createParticles(event);
-            document.querySelectorAll('.builder-section textarea').forEach(el => { el.classList.add('glow-effect'); setTimeout(() => el.classList.remove('glow-effect'), 1000); });
-            
-            let summary = document.getElementById('b-summary').value;
-            for (let[key, val] of Object.entries(this.dictionary)) summary = summary.replace(new RegExp(key, "gi"), val);
-            document.getElementById('b-summary').value = summary;['experience', 'projects'].forEach(type => {
-                if(this.state.currentDraft[type]) {
-                    this.state.currentDraft[type].forEach(item => {
-                        if(item.desc) {
-                            let text = item.desc;
-                            for (let[key, val] of Object.entries(this.dictionary)) text = text.replace(new RegExp(key, "gi"), val);
-                            item.desc = text;
-                        }
-                    });
-                }
-            });
-            this.processDraftUpdate(); this.renderArrays(); this.toast("Syntax optimized.", "sparkles");
-        },
-
-        createParticles(e) {
-            const container = document.getElementById('particles'); const rect = e.target.getBoundingClientRect(); const x = rect.left + rect.width / 2; const y = rect.top + rect.height / 2;
-            for(let i=0; i<15; i++) {
-                const p = document.createElement('div'); p.className = 'particle'; p.style.left = x + 'px'; p.style.top = y + 'px';
-                const angle = Math.random() * Math.PI * 2; const dist = Math.random() * 80 + 30;
-                p.style.setProperty('--dx', Math.cos(angle) * dist + 'px'); p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
-                container.appendChild(p); setTimeout(() => p.remove(), 1000);
-            }
-        },
-
-        updateATS() {
-            const d = this.state.currentDraft; let score = 25; 
-            if(d.personal.email && d.personal.phone) score += 15;
-            if(d.personal.summary && d.personal.summary.length > 20) score += 10;
-            if(d.skills && d.skills.length > 10) score += 10;
-            if(d.experience.length > 0) score += 15;
-            const fullText = JSON.stringify(d).toLowerCase();
-            const metrics = (fullText.match(/\%|\$|\d+/g) ||[]).length; score += Math.min(15, metrics * 3); 
-            let verbCount = 0; Object.values(this.dictionary).forEach(verb => { if(fullText.includes(verb)) verbCount++; });
-            score += Math.min(10, verbCount * 2); score = Math.min(99, score); 
-
-            const circle = document.getElementById('ats-ring'); const text = document.getElementById('ats-number');
-            circle.style.strokeDashoffset = 175 - (175 * score) / 100;
-            if(score > 80) circle.style.stroke = "var(--success)"; else if(score > 50) circle.style.stroke = "var(--gold-solid)"; else circle.style.stroke = "var(--danger)"; 
-            
-            let current = parseInt(text.innerText); let diff = score - current;
-            if(diff !== 0) { let step = diff > 0 ? 1 : -1; let timer = setInterval(() => { current += step; text.innerText = current; if(current === score) clearInterval(timer); }, 20); }
-        },
-
-        generateHTML(draft) {
-            const p = draft.personal; let contactHTML = '';
-            if (p.phone) contactHTML += `<div><b>Phone</b> ${p.phone}</div>`; if (p.email) contactHTML += `<div><b>Email</b> ${p.email}</div>`;
-            if (p.linkedin) contactHTML += `<div><b>LinkedIn</b> ${p.linkedin}</div>`; if (p.location) contactHTML += `<div><b>Location</b> ${p.location}</div>`;
-
-            const headerStr = `<div class="res-header"><div class="res-name">${p.name || 'John Doe'}</div>${p.role ? `<div class="res-role">${p.role}</div>` : ''}<div class="res-contact-grid">${contactHTML}</div></div>${p.summary ? `<div class="res-summary">${p.summary}</div>` : ''}`;
-            const genSection = (title, data, renderer) => (!data || data.length === 0) ? '' : `<div class="res-section"><div class="res-section-title">${title}</div>${data.map(renderer).join('')}</div>`;
-            const parseBullets = (text) => !text ? '' : `<ul>${text.split('\n').filter(l=>l.trim()).map(l => `<li>${l.replace(/^[-•]\s*/,'')}</li>`).join('')}</ul>`;
-
-            const expStr = genSection('Experience', draft.experience, e => `<div class="res-item"><div class="res-date">${e.date}</div><div><div class="res-item-title">${e.role}</div><div class="res-item-sub">${e.company}</div><div class="res-item-desc">${parseBullets(e.desc)}</div></div></div>`);
-            const eduStr = genSection('Education', draft.education, e => `<div class="res-item"><div class="res-date">${e.date}</div><div><div class="res-item-title">${e.degree}</div><div class="res-item-sub">${e.school}</div></div></div>`);
-            const projStr = genSection('Projects', draft.projects, prj => `<div class="res-item"><div class="res-date"></div><div><div class="res-item-title">${prj.name} ${prj.url ? `<span style="font-weight:normal; font-size:9pt; margin-left:10px;">${prj.url}</span>` : ''}</div><div class="res-item-desc">${parseBullets(prj.desc)}</div></div></div>`);
-            const certStr = genSection('Certifications', draft.certifications, c => `<div class="res-item"><div class="res-date">${c.date}</div><div><span class="res-item-title" style="margin-right: 10px;">${c.name}</span><span class="res-item-sub">${c.issuer}</span></div></div>`);
-
-            let skillStr = '';
-            if(draft.skills) {
-                const skillsArr = draft.skills.split(',').map(s => s.trim()).filter(s => s);
-                skillStr = `<div class="res-section"><div class="res-section-title">Skills & Capabilities</div><div class="res-item"><div class="res-date"></div><div class="res-skills-list">${skillsArr.map(s => `<div>${s}</div>`).join('')}</div></div></div>`;
-            }
-
-            let wrapperClass = draft.template === 'sidebar' ? 'tpl-sidebar' : '';
-            return `<div class="resume-wrapper ${wrapperClass}">${headerStr + expStr + eduStr + skillStr + projStr + certStr}</div>`;
-        },
-
-        togglePreview() {
-            this.haptic(30); const area = document.getElementById('preview-area'); const fab = document.getElementById('fab');
-            if(this.state.previewOpen) { area.classList.add('hidden'); fab.innerHTML = '<i class="fas fa-eye"></i>'; this.state.previewOpen = false; } 
-            else { this.processDraftUpdate(); document.getElementById('live-preview-content').innerHTML = this.generateHTML(this.state.currentDraft); area.classList.remove('hidden'); fab.innerHTML = '<i class="fas fa-pen"></i>'; this.state.previewOpen = true; setTimeout(() => area.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100); }
-        },
-        refreshPreview() { if(!this.state.previewOpen) return; document.getElementById('live-preview-content').innerHTML = this.generateHTML(this.state.currentDraft); },
-
-        exportPDF() { this.haptic(50); this.processDraftUpdate(); this.saveResume(true); document.getElementById('print-container').innerHTML = this.generateHTML(this.state.currentDraft); window.print(); },
-
-        saveResume(silent = false) {
-            this.haptic(20);
-            this.processDraftUpdate(); const index = this.state.resumes.findIndex(r => r.id === this.state.currentDraft.id);
-            if (index >= 0) this.state.resumes[index] = this.state.currentDraft; else this.state.resumes.unshift(this.state.currentDraft);
-            this.saveData(); if(!silent) this.toast("Document archived to Vault.", "save");
-            this.renderHome();
-        },
-
-        renderHistory() {
-            const list = document.getElementById('history-list'); list.innerHTML = this.state.resumes.length === 0 ? '<p style="text-align:center; margin-top:20px; color:var(--text-muted);">Vault is empty.</p>' : '';
-            this.state.resumes.forEach((r, i) => {
-                list.innerHTML += `<div class="card" style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; padding: 20px;"><div><h3 style="margin-bottom:5px; font-size:1.05rem; color:var(--text-main);">${r.personal.role || 'Draft'} - ${r.template.toUpperCase()}</h3><p style="font-size:0.8rem; color:var(--text-muted);">Last edit: ${r.date}</p></div><div style="display:flex; gap:10px;"><button class="btn" style="padding:10px; margin:0; width:auto;" onclick="app.editHistory(${i})"><i class="fas fa-pen"></i></button><button class="btn" style="padding:10px; margin:0; width:auto; color:var(--danger);" onclick="app.deleteHistory(${i})"><i class="fas fa-trash"></i></button></div></div>`;
-            });
-        },
-
-        editHistory(index) { this.haptic(20); this.state.currentDraft = JSON.parse(JSON.stringify(this.state.resumes[index])); this.populateBuilder(); this.navigate('builder'); this.toast("Document loaded.", "folder-open"); },
-        deleteHistory(index) { this.haptic(30); if(confirm("Permanently erase this document?")) { this.haptic([50, 50]); this.state.resumes.splice(index, 1); this.saveData(); this.renderHistory(); this.renderHome(); this.toast("Document erased.", "trash"); } },
-        clearData() { this.haptic(30); if(confirm("CRITICAL: Erase all data?")) { this.haptic([100, 50, 100]); localStorage.removeItem('auraCV_saas'); this.state = { user: null, email: null, resumes:[], currentDraft: null, previewOpen: false, isPremium: false, usedUTRs:[] }; this.navigate('login'); } },
-        exportData() { this.haptic(30); const blob = new Blob([JSON.stringify(this.state)], {type: "application/json"}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = "AuraCV_Backup.json"; a.click(); this.toast("Data exported.", "download"); }
+function bindDynamic(selector,arrKey,removeAttr){
+  document.querySelectorAll(selector).forEach(el=>{
+    el.oninput=()=>{
+      state[arrKey][+el.dataset[Object.keys(el.dataset)[0]]][el.dataset.key]=el.value;
+      render();
     };
+  });
+  document.querySelectorAll(`[data-${removeAttr}]`).forEach(b=>{
+    b.onclick=()=>{
+      const arr=removeAttr.replace('remove-','').replace('exp','experience').replace('edu','education').replace('proj','projects').replace('cert','certifications');
+      const map={'exp':'experience','edu':'education','proj':'projects','cert':'certifications'};
+      const key=map[removeAttr.replace('remove-','')];
+      state[key].splice(+b.dataset[removeAttr],1);
+      if(key==='experience')renderExperience();
+      else if(key==='education')renderEducation();
+      else if(key==='projects')renderProjects();
+      else if(key==='certifications')renderCerts();
+      render();
+    };
+  });
+}
 
-    window.onload = () => app.init();
+function loadForm(){
+  Object.entries(state.personal).forEach(([k,v])=>{if($(k))$(k).value=v});
+  $('skills').value=state.skills;
+  $('clCompany').value=state.coverLetter.company;
+  $('clManager').value=state.coverLetter.hiringManager;
+  $('coverLetter').value=state.coverLetter.body;
+  $('summaryEnhance').value=state.personal.summary;
+}
+
+function readForm(){
+  Object.keys(state.personal).forEach(k=>{if($(k))state.personal[k]=$(k).value});
+  state.skills=$('skills').value;
+  state.coverLetter.company=$('clCompany').value;
+  state.coverLetter.hiringManager=$('clManager').value;
+  state.coverLetter.body=$('coverLetter').value;
+}
+
+function render(){
+  readForm();
+  const p=state.personal;
+  const contact=[p.email,p.phone,p.location,p.linkedin].filter(Boolean).map(esc).join(' · ');
+  const section=(title,html)=>html?`<section class="cv-section"><h3>${title}</h3>${html}</section>`:'';
+  const bullets=s=>String(s||'').split('\n').filter(Boolean).map(x=>`<li>${esc(x.replace(/^\s*[-•*]\s*/,''))}</li>`).join('');
+  const tplName=(templates.find(t=>t.id===state.template)||templates[0]).name;
+  
+  const exp=state.experience.map(x=>`<div class="cv-entry"><time>${esc(x.date||'Dates')}</time><div><h4>${esc(x.role||'Role')}</h4><div class="sub">${esc(x.company||'Company')}</div>${x.desc?`<ul>${bullets(x.desc)}</ul>`:''}</div></div>`).join('');
+  const edu=state.education.map(x=>`<div class="cv-entry"><time>${esc(x.date||'Dates')}</time><div><h4>${esc(x.degree||'Degree')}</h4><div class="sub">${esc(x.institution||'Institution')}</div>${x.notes?`<ul>${bullets(x.notes)}</ul>`:''}</div></div>`).join('');
+  const projects=state.projects.map(x=>`<div class="cv-entry"><time>Project</time><div><h4>${esc(x.name||'Project')}</h4>${x.url?`<div class="sub">${esc(x.url)}</div>`:''}${x.desc?`<ul>${bullets(x.desc)}</ul>`:''}</div></div>`).join('');
+  const certs=state.certifications.map(x=>`<div class="cv-entry"><time>${esc(x.date||'')}</time><div><h4>${esc(x.name||'Certification')}</h4><div class="sub">${[x.issuer,x.url].filter(Boolean).map(esc).join(' · ')}</div></div></div>`).join('');
+  const skills=state.skills.split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+  
+  const cls=`cv-paper ${state.template}`;
+  $('cv').className=cls;
+  $('cv').innerHTML=`<div class="cv-top"><span>CURRICULUM VITAE</span><span>${esc(tplName).toUpperCase()}</span></div><header><div><div class="eyebrow">PROFILE</div><h1>${esc(p.name||'Your Name')}</h1><div class="role">${esc(p.role||'Your professional headline')}</div></div><div class="contact">${contact||'email@example.com · city, country'}</div></header>${p.summary?section('SUMMARY',`<p>${esc(p.summary)}</p>`):''}${section('EXPERIENCE',exp)}${section('EDUCATION',edu)}${skills?section('CAPABILITIES',`<div class="skills">${skills}</div>`):''}${section('SELECTED PROJECTS',projects)}${section('CERTIFICATIONS',certs)}${!p.summary&&!exp&&!edu&&!skills&&!projects&&!certs?'<div class="empty" style="padding:38px 0;color:#999c93;text-align:center;font-size:10px">Your live CV appears here as you add detail.</div>':''}`;
+}
+
+function updateSummaryEnhance(){
+  if($('summaryEnhance'))$('summaryEnhance').value=state.personal.summary;
+}
+
+function enhanceCopy(){
+  let t=state.personal.summary||'';
+  if(!t.trim()){notify('Add a summary on Step 1 first.');return;}
+  t=t.trim();
+  t=t.charAt(0).toUpperCase()+t.slice(1);
+  const reps=[
+    [/\bresponsible for\b/gi,'led'],[/\bhelped (with|to)\b/gi,'supported'],
+    [/\bworked on\b/gi,'built'],[/\bin charge of\b/gi,'directed'],
+    [/\bduties included\b/gi,'delivered'],[/\btasked with\b/gi,'drove'],
+    [/\bvery\b/gi,''],[/\breally\b/gi,''],[/\bjust\b/gi,''],[/\bactually\b/gi,''],
+    [/\butilized?\b/gi,'used'],[/\bleveraged?\b/gi,'applied'],
+    [/\s+/g,' ']
+  ];
+  reps.forEach(([from,to])=>{t=t.replace(from,to)});
+  t=t.trim();
+  if(!/[.!?]$/.test(t))t+='.';
+  state.personal.summary=t;
+  $('summary').value=t;
+  $('summaryEnhance').value=t;
+  render();save(false);
+  notify('Summary sharpened — weak verbs replaced.');
+}
+
+function updateReadiness(){
+  const p=state.personal;
+  const summaryLen=p.summary?p.summary.trim().length:0;
+  const summaryPass=summaryLen>=80&&summaryLen<=180;
+  const projWithOutcome=state.projects.filter(x=>x.desc&&x.desc.trim()).length;
+  const projPass=projWithOutcome>=1;
+  const skillCount=state.skills.split(',').map(x=>x.trim()).filter(Boolean).length;
+  const skillPass=skillCount>=5&&skillCount<=8;
+  
+  const items=[
+    {pass:summaryPass,label:'Add a 2–3 line professional summary',detail:summaryLen===0?'No summary yet. Add one on Step 1.':summaryLen<80?`Currently ${summaryLen} chars — aim for 80–180.`:summaryLen>180?`Currently ${summaryLen} chars — trim to under 180.`:'Good length.'},
+    {pass:projPass,label:'Add projects with outcomes',detail:projWithOutcome===0?'No projects with outcomes yet. Add one on Step 3.':`${projWithOutcome} project${projWithOutcome>1?'s':''} with outcomes.`},
+    {pass:skillPass,label:'List 5–8 skills matching the role',detail:skillCount===0?'No skills listed yet.':skillCount<5?`${skillCount} listed — add ${5-skillCount} more.`:skillCount>8?`${skillCount} listed — trim to 8 for focus.`:'Good range.'}
+  ];
+  
+  $('readinessCheck').innerHTML=items.map(it=>`<div class="readiness-item ${it.pass?'pass':'fail'}"><span class="readiness-icon">${it.pass?'✓':'!'}</span><div><b>${it.label}</b><p>${it.detail}</p></div></div>`).join('');
+}
+
+function generateCoverLetter(){
+  readForm();
+  const p=state.personal;
+  const company=$('clCompany').value||'[Company]';
+  const manager=$('clManager').value||'Hiring Manager';
+  const role=p.role||'the role';
+  const skills=state.skills.split(',').map(s=>s.trim()).filter(Boolean).slice(0,3).join(', ');
+  const lastRole=state.experience[0];
+  const lastDesc=lastRole&&lastRole.desc?lastRole.desc.split('\n')[0].replace(/^\s*[-•*]\s*/,'').toLowerCase():'';
+  
+  let letter=`Dear ${manager},\n\n`;
+  letter+=`I'm excited to apply for the ${role} opportunity at ${company}. `;
+  if(p.summary){letter+=p.summary.trim()+' ';}
+  else{letter+=`With a focus on outcomes and clarity, I help teams ship work that matters. `;}
+  if(skills){letter+=`My toolkit includes ${skills}.\n\n`;}
+  else{letter+='\n\n';}
+  if(lastRole&&lastRole.company){
+    letter+=`Most recently at ${lastRole.company}`;
+    if(lastDesc){letter+=`, I ${lastDesc}`;}
+    letter+=`. I'm drawn to ${company} because of the work you're doing, and I'd welcome the chance to contribute.\n\n`;
+  }else{
+    letter+=`I'd welcome the chance to bring my experience to ${company}.\n\n`;
+  }
+  letter+=`I'd be glad to discuss how my background aligns with what you're building next. Thank you for your time and consideration.\n\n`;
+  letter+=`Sincerely,\n${p.name||'[Your name]'}`;
+  
+  $('coverLetter').value=letter;
+  state.coverLetter.body=letter;
+  notify('Cover letter draft generated.');
+}
+
+function copyDraft(){
+  const text=$('coverLetter').value;
+  if(!text.trim()){notify('Generate a draft first.');return;}
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>notify('Draft copied to clipboard.'));}
+  else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);notify('Draft copied to clipboard.');}
+}
+
+function save(showMsg=true){
+  readForm();
+  localStorage.setItem(KEY,JSON.stringify(state));
+  if(showMsg)notify('Saved to this browser.');
+}
+
+function reset(){
+  state={template:'minimal',personal:{name:'',role:'',email:'',phone:'',location:'',linkedin:'',summary:''},experience:[],education:[],projects:[],certifications:[],skills:'',coverLetter:{company:'',hiringManager:'',body:''}};
+  localStorage.removeItem(KEY);
+  loadForm();renderTemplates();renderExperience();renderEducation();renderProjects();renderCerts();render();
+  currentStep=1;showStep(1);
+  showView('landing');
+  notify('Started a clean CV.');
+}
+
+function showPrintModal(){
+  readForm();
+  save(false);
+  const cvHTML=$('cv').innerHTML;
+  $('printCv').innerHTML=cvHTML;
+  $('printCv').className=`cv-paper ${state.template}`;
+  $('printModal').classList.add('show');
+}
+
+function downloadPdf(){
+  $('printCvHidden').innerHTML=$('cv').innerHTML;
+  $('printCvHidden').className=`cv-paper ${state.template}`;
+  $('printArea').style.display='block';
+  $('printModal').classList.remove('show');
+  setTimeout(()=>{
+    window.print();
+    setTimeout(()=>{$('printArea').style.display='none';},500);
+  },200);
+}
+
+function init(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(saved)state={...state,...saved,personal:{...state.personal,...saved.personal},coverLetter:{...state.coverLetter,...saved.coverLetter}};
+  }catch{}
+  
+  loadForm();renderTemplates();renderExperience();renderEducation();renderProjects();renderCerts();render();
+  
+  // Bind personal info inputs
+  ['name','role','email','phone','location','linkedin','summary'].forEach(id=>{
+    if($(id))$(id).oninput=()=>{state.personal[id]=$(id).value;render();if(id==='summary'&&$('summaryEnhance'))$('summaryEnhance').value=$(id).value;};
+  });
+  $('skills').oninput=()=>{state.skills=$('skills').value;render();};
+  $('clCompany').oninput=()=>{state.coverLetter.company=$('clCompany').value;};
+  $('clManager').oninput=()=>{state.coverLetter.hiringManager=$('clManager').value;};
+  $('coverLetter').oninput=()=>{state.coverLetter.body=$('coverLetter').value;};
+  
+  // Navigation
+  $('startBtn').onclick=()=>{showView('wizard');showStep(1);};
+  $('continueBtn').onclick=()=>{if(currentStep<4)showStep(currentStep+1);else showPrintModal();};
+  $('backBtn').onclick=()=>{if(currentStep>1)showStep(currentStep-1);else showView('landing');};
+  
+  // Add buttons
+  $('addExperience').onclick=()=>{readForm();state.experience.push({role:'',company:'',date:'',desc:''});renderExperience();render();};
+  $('addEducation').onclick=()=>{readForm();state.education.push({degree:'',institution:'',date:'',notes:''});renderEducation();render();};
+  $('addProject').onclick=()=>{readForm();state.projects.push({name:'',url:'',desc:''});renderProjects();render();};
+  $('addCert').onclick=()=>{readForm();state.certifications.push({name:'',issuer:'',date:'',url:''});renderCerts();render();};
+  
+  // Step 4 features
+  $('enhanceBtn').onclick=enhanceCopy;
+  $('generateClBtn').onclick=generateCoverLetter;
+  $('copyDraft').onclick=copyDraft;
+  
+  // Header actions
+  $('saveBtn').onclick=()=>save(true);
+  $('printBtn').onclick=showPrintModal;
+  $('newBtn').onclick=reset;
+  $('brand').onclick=()=>{showView('landing');};
+  
+  // Modal
+  $('keepEditing').onclick=()=>$('printModal').classList.remove('show');
+  $('downloadPdf').onclick=downloadPdf;
+  $('printModal').onclick=e=>{if(e.target===$('printModal'))$('printModal').classList.remove('show');};
+  
+  // Keyboard
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')$('printModal').classList.remove('show');
+  });
+}
+
+init();
 </script>
 </body>
-                  </html>
+</html>
